@@ -1,6 +1,7 @@
 import { getRequestConfig } from 'next-intl/server';
-import { locales, defaultLocale, Locale } from './settings';
+import { defaultLocale, isLocale, Locale, LOCALE_COOKIE } from './settings';
 import { cookies, headers } from 'next/headers';
+import { siteConfig } from '@/config/site';
 
 export default getRequestConfig(async () => {
     const cookieStore = await cookies();
@@ -8,22 +9,21 @@ export default getRequestConfig(async () => {
 
     let locale: Locale = defaultLocale;
 
-    const cookieLocale = cookieStore.get('locale')?.value;
-    if (cookieLocale && locales.includes(cookieLocale as Locale)) {
-        locale = cookieLocale as Locale;
+    const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value;
+    if (isLocale(cookieLocale)) {
+        locale = cookieLocale;
     } else {
+        // No explicit choice yet: honour the browser language if we support it, otherwise Czech.
         const acceptLanguage = headerStore.get('accept-language');
-        if (acceptLanguage) {
-            const preferredLocale = acceptLanguage.split(',')[0].split('-')[0];
-            if (locales.includes(preferredLocale as Locale)) {
-                locale = preferredLocale as Locale;
-            }
+        const preferredLocale = acceptLanguage?.split(',')[0].split('-')[0].toLowerCase();
+        if (isLocale(preferredLocale)) {
+            locale = preferredLocale;
         }
     }
 
     return {
         locale,
         messages: (await import(`../../messages/${locale}.json`)).default,
-        timeZone: 'Asia/Jakarta'
+        timeZone: siteConfig.timeZone
     };
 });

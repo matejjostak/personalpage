@@ -55,6 +55,7 @@ interface IdentitySequenceProps {
 
 export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenceProps) => {
     const t = useTranslations("about");
+    const tMeta = useTranslations("metadata");
     const [isHovered, setIsHovered] = React.useState(false);
     const [isTextAnimated, setIsTextAnimated] = React.useState(false);
 
@@ -231,7 +232,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                                             >
                                                 <Image
                                                     src={portfolioData.personal.avatar}
-                                                    alt="Profile"
+                                                    alt={tMeta("profileAlt")}
                                                     fill
                                                     className="object-cover object-bottom grayscale-0"
                                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
@@ -289,7 +290,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                     >
                         <div className="px-8 md:px-16 lg:px-24 mb-6">
                             <h4 className="text-lg md:text-xl uppercase tracking-[0.15em] font-bold text-zinc-500 dark:text-zinc-400">
-                                Tech Stack & Ecosystem
+                                {t("techStackTitle")}
                             </h4>
                         </div>
                         <BrandScroller />

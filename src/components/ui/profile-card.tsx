@@ -37,7 +37,7 @@ export function ProfileCard(props: ProfileCardProps) {
     { icon: Github, url: githubUrl, label: "GitHub" },
     { icon: Instagram, url: instagramUrl, label: "Instagram" },
     { icon: Linkedin, url: linkedinUrl, label: "LinkedIn" },
-  ].filter(social => social.url !== "#");
+  ].filter(social => !!social.url && social.url !== "#");
 
   return (
     <div className={cn("w-full max-w-7xl mx-auto px-4 relative", className)}>

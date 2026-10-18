@@ -1,0 +1,677 @@
+{
+    "navigation": {
+        "home": "Domů",
+        "about": "O mně",
+        "projects": "Projekty",
+        "experience": "Zkušenosti",
+        "skills": "Dovednosti",
+        "achievements": "Úspěchy",
+        "blog": "Blog",
+        "gallery": "Galerie",
+        "contact": "Kontakt",
+        "resume": "Životopis",
+        "tools": "Nástroje",
+        "menu": {
+            "achievements": "Úspěchy",
+            "achievementsDesc": "Certifikace, ocenění a milníky",
+            "skills": "Dovednosti",
+            "skillsDesc": "Technologie a nástroje, se kterými pracuji",
+            "experience": "Zkušenosti",
+            "experienceDesc": "Moje profesní cesta a růst",
+            "projects": "Projekty",
+            "projectsDesc": "Přehled veškeré mé práce",
+            "blog": "Blog",
+            "blogDesc": "Myšlenky a technické objevy",
+            "gallery": "Galerie",
+            "galleryDesc": "Vizuální archiv médií a projektů"
+        },
+        "shortcuts": {
+            "volume1": "Svazek I: Identita",
+            "volume2": "Svazek II: Profesní sled",
+            "volume3": "Svazek III: Matice dovedností",
+            "volume4": "Svazek IV: Tvůrčí výstup",
+            "preview": "Režim náhledu",
+            "idRef": "ID_REF"
+        },
+        "language": "Jazyk",
+        "languages": {
+            "cs": "Čeština",
+            "sk": "Slovenčina",
+            "en": "English"
+        },
+        "projectsSection": "Projekty",
+        "journeySection": "Cesta"
+    },
+    "hero": {
+        "greeting": "Vítejte v mém digitálním prostoru",
+        "subtitle": "Full Stack Developer • Mobilní a webové aplikace • Rezervační systémy",
+        "cta": {
+            "primary": "Prozkoumat projekty",
+            "secondary": "Ozvěte se mi",
+            "exploreMore": "Prozkoumat více"
+        },
+        "badge": "K dispozici pro nové příležitosti",
+        "scroll": "Posunout dolů",
+        "role": "Full Stack Developer",
+        "description": "Vytvářím <span class='text-primary font-semibold'>software na míru</span>, <span class='text-secondary font-semibold'>webové a mobilní aplikace</span> a <span class='text-accent font-semibold'>rezervační systémy</span>.",
+        "intro": "Ahoj, jsem {name}. Vytvářím software na míru, webové a mobilní aplikace.",
+        "line1": "WEB & MOBILE",
+        "line2a": "SOFT",
+        "line2b": "WARE",
+        "line3a": "EN",
+        "line3b": "GINEER",
+        "collab": "Otevřený spolupráci — v češtině, slovenštině i angličtině.",
+        "location": "PRAHA, CZ — 2026",
+        "contactCta": "Kontaktujte mě",
+        "tooltipContact": "Začít projekt",
+        "tooltipProjects": "Podívat se na mé projekty",
+        "availability": "K DISPOZICI PRO NOVÉ PROJEKTY",
+        "profileTitle": "Full Stack Developer",
+        "profileDescription": "{name} je full stack developer, který vytváří software na míru, mobilní a webové aplikace, weby a rezervační systémy — od první myšlenky až po ostrý provoz."
+    },
+    "about": {
+        "title": "O mně",
+        "subtitle": "Full Stack Developer",
+        "description": "Full stack developer zaměřený na software na míru, mobilní a webové aplikace, weby a rezervační systémy.",
+        "stats": {
+            "experience": "Let učení",
+            "projects": "Dokončených projektů",
+            "certifications": "Certifikací",
+            "competitions": "Soutěží"
+        },
+        "identity": "Identita propojena",
+        "architecting": "Navrhuji",
+        "digitalReality": "digitální realitu",
+        "leadIn": {
+            "label": "CO DĚLÁM",
+            "tagline": "HLAVNÍ ZAMĚŘENÍ",
+            "headlineAI": "Webové a mobilní aplikace.",
+            "headlineData": "Rezervační systémy.",
+            "headlineSoftware": "Software šitý na míru",
+            "thesis": "Vytvářím <span class='text-primary italic font-serif-elegant font-normal'>software na míru</span>, mobilní a webové aplikace, weby a rezervační systémy, které firmy reálně používají každý den.",
+            "scope": "Weby, webové aplikace, aplikace pro iOS a Android a online rezervační systémy — navržené pro reálné klienty, reálný provoz a měřitelné výsledky.",
+            "bridging": "Od první myšlenky až po spuštění.",
+            "integration": "Kromě rozhraní dodávám celý stack: backend a API, databáze, platby, notifikace i administrátorská rozhraní.",
+            "signature": "Matej Jošťák",
+            "role": "Software • Mobilní aplikace • Web • Rezervační systémy",
+            "aboutMe": "O mně",
+            "scroll": "Posunout a prozkoumat",
+            "shortStory": "Můj krátký příběh",
+            "scopeLabel": "Rozsah a platformy",
+            "integrationLabel": "Integrace"
+        },
+        "coreEngineering": {
+            "label": "Základní technologie",
+            "title": "Ověřený <span class='text-primary italic font-serif font-light lowercase'>stack.</span> <br /> Měřitelné <span class='italic font-serif font-light text-foreground'>výsledky.</span>",
+            "p1": "Vyvíjím aplikovaná AI řešení pomocí TensorFlow, Scikit-learn a LangChain, strukturuji workflow a modely zpřístupňuji jako služby přes Flask a FastAPI.",
+            "p2": "Integruji je do full-stack aplikací postavených na Next.js, Express.js a Spring Boot, s podporou PostgreSQL a Prisma ORM.",
+            "p3": "Všechny projekty využívají důslednou správu verzí, kontejnerizaci v Dockeru a jsou připraveny na stabilní produkční nasazení.",
+            "gpa": "Studijní průměr",
+            "projects": "Realizovaných projektů",
+            "years": "Let zkušeností"
+        },
+        "emergingResearch": {
+            "label": "Fáze zkoumání",
+            "title": "NOVÝ VÝZKUM <span class='italic font-serif font-light text-primary lowercase'>a</span> ROZŠIŘOVÁNÍ",
+            "agentic": {
+                "title": "AGENTNÍ AI SYSTÉMY",
+                "desc": "Zkoumám autonomní agenty, orchestraci více agentů a rámce pro usuzování — rozšiřuji tak své základy v aplikované AI o systémy schopné samostatného rozhodování."
+            },
+            "web3": {
+                "title": "WEB3 A BLOCKCHAIN",
+                "desc": "Vytvářím decentralizované aplikace pomocí Solidity a Hardhatu. Aktuálně se prakticky věnuji vývoji smart kontraktů na projektech jako Web3 Guestbook DApp na Ethereu."
+            }
+        },
+        "profile": {
+            "title": "Vytvářím software, který funguje <br /> pro skutečné lidi a skutečné firmy.",
+            "narrativeLabel": "Hlavní příběh",
+            "narrative": "Jsem Matej Jošťák, full stack developer. Navrhuji a vytvářím software na míru, mobilní a webové aplikace, weby a rezervační systémy.",
+            "narrative2": "Pracuji na projektech v rámci CZM ČVUT FEL a ve spolupráci s PNH Media a PNH LIMITLESS — spojuji čisté backendové inženýrství s rozhraními, která se příjemně používají.",
+            "pillars": {
+                "reliable": {
+                    "title": "Robustní návrh",
+                    "desc": "Navrženo pro spolehlivost při vysoké zátěži a provozním tlaku."
+                },
+                "optimized": {
+                    "title": "Připraveno na provoz",
+                    "desc": "Od prototypu po nasazení s inženýrskou disciplínou."
+                },
+                "maintainable": {
+                    "title": "Architektura pro budoucí vývoj",
+                    "desc": "Navrženo tak, aby systém mohl růst, přizpůsobovat se a dlouhodobě se rozvíjet."
+                },
+                "evolvable": {
+                    "title": "Inteligence řízená daty",
+                    "desc": "Rozhodnutí podložená modely, metrikami a měřitelným výkonem."
+                }
+            }
+        },
+        "closing": {
+            "experience": {
+                "label": "POZADÍ",
+                "title1": "KLÍČOVÉ",
+                "title2": "ZKUŠENOSTI",
+                "viewMore": "Celý přehled zkušeností"
+            },
+            "projects": {
+                "label": "PORTFOLIO",
+                "title1": "VLAJKOVÉ",
+                "title2": "PROJEKTY",
+                "viewMore": "Všechny projekty"
+            },
+            "experiencesList": [
+                {
+                    "company": "Dicoding Academy",
+                    "role": "RECENZENT KÓDU PRO MACHINE LEARNING",
+                    "desc": "Technické hodnocení a kontrola kvality odevzdaných ML projektů. Ověřování logické správnosti, efektivity a dodržování osvědčených postupů u studentů."
+                },
+                {
+                    "company": "Advanced Software Engineering Laboratory",
+                    "role": "STÁŽISTA — SYSTÉMOVÝ ANALYTIK",
+                    "desc": "Převod komplexních požadavků do dokumentace SRS a návrh systémových architektur pomocí UML diagramů. Zaměřeno na návrh softwaru."
+                },
+                {
+                    "company": "Cyber Physical System Laboratory",
+                    "role": "VÝZKUMNÝ ASISTENT (SMLUVNĚ)",
+                    "desc": "Vývoj výzkumných produktů založených na AI a tvorba studijních materiálů pro hluboké učení a počítačové vidění. Podíl na tvorbě inteligentních systémů."
+                },
+                {
+                    "company": "HUMIC Engineering Research Center",
+                    "role": "STÁŽISTA — AI VÝVOJÁŘ",
+                    "desc": "Vývoj modelů pro detekci útoků založených na architektuře Transformer pro kybernetickou bezpečnost. Správa rozsáhlých datových sad v celém ML pipeline."
+                },
+                {
+                    "company": "Cyber Physical System Laboratory",
+                    "role": "STÁŽISTA — VÝZKUMNÍK POČÍTAČOVÉHO VIDĚNÍ",
+                    "desc": "Kompletní vývoj inteligentních modelů pomocí nejmodernějších architektur hlubokého učení. Implementace ML algoritmů pro reálné využití."
+                }
+            ],
+            "projectsList": [
+                {
+                    "title": "Kreativní portfoliový web",
+                    "desc": "Moderní animované portfolio s 3D prvky, fyzikálně simulovanými interakcemi a warp efekty založenými na shaderech. Navrženo pro vysoký výkon a optimalizaci."
+                },
+                {
+                    "title": "SNBTIn - Platforma pro přípravu na SNBT 2025",
+                    "desc": "Přední vzdělávací platforma v Indonésii pro přípravu na zkoušky. Komplexní vzdělávací ekosystém s interaktivními a analytickými nástroji v reálném čase."
+                },
+                {
+                    "title": "Platforma TerraFlow",
+                    "desc": "Firemní IoT řešení pro precizní zemědělství. Senzorové uzly ESP32 komunikují s Firebase přes Go (Gin), s dashboardem v Next.js pro monitoring v reálném čase."
+                },
+                {
+                    "title": "DocsInsight Engine",
+                    "desc": "Soukromá RAG platforma pro inteligentní analýzu dokumentů. Postavena na lokálních LLM přes Ollama, s orchestrací LangChain a vektorovým vyhledáváním ChromaDB."
+                },
+                {
+                    "title": "POLABDC — Správa zubní ordinace",
+                    "desc": "SaaS řešení pro zubní ordinace s podporou AI, predikcí onemocnění, správou fronty v reálném čase a monorepo architekturou (Next.js, Express.js a Python)."
+                }
+            ],
+            "discoverMore": "Objevit více"
+        },
+        "techStackTitle": "Technologický stack a ekosystém",
+        "chips": [
+            {
+                "title": "Webový vývojář",
+                "description": "Weby a webové aplikace"
+            },
+            {
+                "title": "Mobilní vývojář",
+                "description": "Aplikace pro iOS a Android"
+            },
+            {
+                "title": "Rezervační systémy",
+                "description": "Online rezervace a platby"
+            }
+        ]
+    },
+    "projects": {
+        "title": "Projekty",
+        "subtitle": "Přehled mé kreativní i technické práce",
+        "search": "Hledat projekty...",
+        "viewAll": "Zobrazit všechny projekty",
+        "viewProject": "Zobrazit projekt",
+        "liveDemo": "Živá ukázka",
+        "sourceCode": "Zdrojový kód",
+        "techStack": "Technologie",
+        "tools": "Použité nástroje",
+        "highlights": "Klíčové body",
+        "challenges": "Výzvy",
+        "filters": {
+            "all": "Vše",
+            "ongoing": "Probíhající",
+            "completed": "Dokončené"
+        },
+        "sections": {
+            "missionBrief": "Zadání projektu",
+            "keyFeatures": "Klíčové funkce",
+            "engineeringChronicles": "Technická kronika",
+            "visualGallery": "Vizuální galerie",
+            "installation": "Pokyny k instalaci",
+            "projectAccess": "Přístup k projektu",
+            "technologies": "Technologie",
+            "contents": "Obsah",
+            "moreProjects": "Další projekty",
+            "backToProjects": "Zpět na projekty",
+            "viewMore": "Zobrazit více",
+            "viewLess": "Zobrazit méně",
+            "solution": "Řešení",
+            "liveDemo": "Živá ukázka",
+            "sourceCode": "Zdrojový kód"
+        },
+        "status": {
+            "ongoing": "Aktivní vývoj",
+            "completed": "Dokončený projekt"
+        },
+        "metadata": {
+            "role": "Role",
+            "timeline": "Časový rámec",
+            "team": "Tým",
+            "techStack": "Technologie",
+            "roleValue": "Full Stack Developer",
+            "teamValue": "Samostatně",
+            "techStackValue": "{count} technologií"
+        }
+    },
+    "experience": {
+        "title": "Zkušenosti",
+        "subtitle": "Moje profesní cesta a růst",
+        "showDetail": "Zobrazit detail",
+        "hideDetail": "Skrýt detail",
+        "tasks": "ÚKOLY",
+        "learned": "CO JSEM SE NAUČIL",
+        "impact": "DOPAD",
+        "present": "Současnost",
+        "responsibilities": "Odpovědnosti",
+        "skills": "Použité dovednosti",
+        "month": "měsíc",
+        "months": "měsíců",
+        "year": "rok",
+        "years": "let",
+        "type": {
+            "full-time": "Plný úvazek",
+            "part-time": "Částečný úvazek",
+            "internship": "Stáž",
+            "freelance": "Freelance",
+            "contract": "Smluvní spolupráce",
+            "apprenticeship": "Učňovská praxe",
+            "volunteer": "Dobrovolnictví"
+        },
+        "filters": {
+            "all": "Vše",
+            "latest": "Nejnovější",
+            "oldest": "Nejstarší",
+            "ongoing": "Probíhající"
+        },
+        "education": {
+            "title": "Vzdělání"
+        }
+    },
+    "expertise": {
+        "title": "Klíčové dovednosti",
+        "subtitle": "Specializace na moderní technologie, které pohánějí dnešní digitální zážitky",
+        "dragHint": "Přetáhněte nebo posuňte pro zobrazení dalších"
+    },
+    "skills": {
+        "title": "Dovednosti a nástroje",
+        "subtitle": "Technologie a nástroje, se kterými pracuji",
+        "hard": "Odborné dovednosti",
+        "soft": "Měkké dovednosti",
+        "technical": "Technická úroveň",
+        "tools": "Nástroje a software",
+        "pillars": "Hlavní pilíře",
+        "achievements": "Ověřené úspěchy",
+        "level": {
+            "beginner": "Začátečník",
+            "intermediate": "Pokročilý začátečník",
+            "advanced": "Pokročilý",
+            "expert": "Expert"
+        }
+    },
+    "achievements": {
+        "title": "Úspěchy",
+        "subtitle": "Certifikace, ocenění a milníky",
+        "search": "Hledat úspěchy...",
+        "viewCredential": "Zobrazit certifikát",
+        "category": {
+            "all": "Vše",
+            "certification": "Certifikace",
+            "award": "Ocenění",
+            "publication": "Publikace",
+            "competition": "Soutěž"
+        },
+        "sort": {
+            "newest": "Nejnovější",
+            "oldest": "Nejstarší"
+        },
+        "stats": {
+            "total": "Celkem úspěchů",
+            "awards": "Získaných ocenění",
+            "certifications": "Certifikací"
+        }
+    },
+    "contact": {
+        "title": "Ozvěte se mi",
+        "subtitle": "Pojďme společně vytvořit něco skvělého",
+        "form": {
+            "name": "Vaše jméno",
+            "email": "Váš e-mail",
+            "subject": "Předmět",
+            "message": "Vaše zpráva",
+            "messagePlaceholder": "Řekněte mi o svém projektu...",
+            "send": "Odeslat zprávu",
+            "submit": "ODESLAT ZPRÁVU",
+            "sending": "ODESÍLÁM...",
+            "sent": "ODESLÁNO!",
+            "success": "Zpráva byla úspěšně odeslána!",
+            "error": "Něco se pokazilo. Zkuste to prosím znovu."
+        },
+        "social": {
+            "title": "Spojte se se mnou na sociálních sítích"
+        },
+        "faq": {
+            "title": "Často kladené otázky"
+        },
+        "info": {
+            "email": "E-mail",
+            "phone": "Telefon",
+            "location": "Lokalita",
+            "availability": "K dispozici pro nové příležitosti"
+        },
+        "hero": {
+            "title": "POJĎME SI PROMLUVIT",
+            "subtitle": "Máte nápad? Pojďme společně vytvořit něco výjimečného.",
+            "ticker": {
+                "build": "Pojďme společně vytvořit něco skvělého · ",
+                "freelance": "K dispozici pro nové projekty · "
+            }
+        },
+        "faqData": [
+            {
+                "q": "Na co se zaměřujete?",
+                "a": "Vytvářím software na míru, mobilní a webové aplikace, weby a rezervační systémy — od první myšlenky a designu přes backend až po nasazení a údržbu."
+            },
+            {
+                "q": "Jste k dispozici pro nové projekty?",
+                "a": "Ano. Na projektech pracuji samostatně i ve spolupráci s PNH Media a PNH LIMITLESS. Klidně se mi ozvěte se svým nápadem."
+            },
+            {
+                "q": "Jaké technologie používáte?",
+                "a": "Pro web většinou TypeScript, React, Next.js a Node.js, pro mobilní aplikace React Native a pro data PostgreSQL s Prisma — stack ale vždy volím podle konkrétního projektu."
+            },
+            {
+                "q": "Dokážete vytvořit rezervační systém pro mou firmu?",
+                "a": "Ano. Vytvářím online rezervační systémy včetně dostupnosti termínů, plateb, e-mailových/SMS notifikací a administrátorského rozhraní pro správu rezervací."
+            },
+            {
+                "q": "Jak začneme?",
+                "a": "Použijte kontaktní formulář výše a popište svůj projekt. Ozvu se vám, upřesníme rozsah a připravím nabídku."
+            }
+        ]
+    },
+    "footer": {
+        "copyright": "Všechna práva vyhrazena.",
+        "madeWith": "Vytvořeno s",
+        "more": "Více",
+        "marquee": [
+            "K dispozici pro nové projekty",
+            "Webové aplikace",
+            "Mobilní aplikace",
+            "Rezervační systémy",
+            "Software na míru",
+            "Weby"
+        ],
+        "cta": {
+            "title": "Pojďme spolupracovat",
+            "titleHighlight": "Společně",
+            "subtitle": "Máte v hlavě projekt? Pojďme vytvořit web, aplikaci nebo rezervační systém, který řeší skutečné problémy."
+        },
+        "links": "ODKAZY",
+        "socials": "SOCIÁLNÍ SÍTĚ",
+        "localTime": "MÍSTNÍ ČAS",
+        "version": "VERZE",
+        "versionEdition": "Edice 2026 ©",
+        "billing": "FAKTURAČNÍ ÚDAJE",
+        "ico": "IČO",
+        "dic": "DIČ",
+        "location": "Praha, Česká republika",
+        "email": "E-mail"
+    },
+    "ctaSection": {
+        "title": "Pojďme vytvořit něco",
+        "together": "Společně",
+        "subtitle": "Otevřený novým projektům: software na míru, mobilní a webové aplikace, weby a rezervační systémy. Pojďme proměnit váš nápad ve fungující produkt.",
+        "start": "Najměte mě",
+        "work": "Zobrazit projekty",
+        "words": {
+            "amazing": "Skvělá",
+            "innovative": "Inovativní",
+            "intelligent": "Spolehlivá",
+            "creative": "Kreativní"
+        },
+        "ribbon1": "Next.js • React • TypeScript • React Native • Node.js • PostgreSQL • Prisma • Tailwind CSS • Docker • REST API",
+        "ribbon2": "Full Stack Developer • Webový vývojář • Mobilní vývojář • Backend vývojář • Rezervační systémy • Software na míru • Weby • Tech Lead"
+    },
+    "stats": {
+        "systemStatus": "Stav systému: Analytika aktivní",
+        "portfolio": "Inženýrské metriky",
+        "totalPulse": "Celková aktivita",
+        "peakActivity": "Vrcholová aktivita",
+        "dailyAverage": "Denní průměr",
+        "currentSprint": "Aktuální sprint",
+        "engageFlow": "Pracovní tok",
+        "weeklyEffort": "Týdenní úsilí v kódu",
+        "processSpeed": "Rychlost procesu",
+        "avgPerf": "Průměrný výkon",
+        "latency": "LATENCE: 14MS",
+        "system": "SYSTÉM: DARWIN_X64_STABLE",
+        "scanning": "SKENOVÁNÍ_ŽIVÝCH_ZDROJŮ",
+        "engineering": "INŽENÝRSTVÍ",
+        "metrics": "METRIKY",
+        "analyticsSub": "ANALYTIKA / INFRASTRUKTURA / VÝKONNOSTNÍ DATA",
+        "statusOnline": "STAV: ONLINE",
+        "loadStable": "ZÁTĚŽ_SYSTÉMU: STABILNÍ"
+    },
+    "projectHeader": {
+        "title": "Navrhuji digitální realitu",
+        "subtitle": "Pečlivě vybraný přehled webů, webových a mobilních aplikací a rezervačních systémů."
+    },
+    "common": {
+        "loading": "Načítání...",
+        "error": "Něco se pokazilo",
+        "notFound": "Stránka nenalezena",
+        "backHome": "Zpět na hlavní stránku",
+        "viewMore": "Zobrazit více",
+        "readMore": "Číst více",
+        "close": "Zavřít",
+        "download": "Stáhnout",
+        "share": "Sdílet",
+        "scrollAudit": "Posuňte pro prozkoumání"
+    },
+    "technical": {
+        "github": {
+            "title": "Příspěvky na GitHubu",
+            "description": "Moje aktivita na GitHubu za poslední rok.",
+            "total": "Celkem",
+            "thisWeek": "Tento týden",
+            "best": "Nejlepší",
+            "average": "Průměr",
+            "less": "Méně",
+            "more": "Více"
+        },
+        "wakatime": {
+            "title": "Statistiky WakaTime",
+            "description": "Aktivita při psaní kódu za posledních 7 dní.",
+            "lastUpdate": "Poslední aktualizace",
+            "startDate": "Datum zahájení",
+            "endDate": "Datum ukončení",
+            "dailyAverage": "Denní průměr",
+            "totalWeek": "Celkem tento týden",
+            "bestDay": "Nejlepší den",
+            "totalSince": "Celkem od začátku",
+            "topLanguages": "Nejpoužívanější jazyky"
+        }
+    },
+    "blog": {
+        "title": "Myšlenky a objevy",
+        "subtitle": "Propojuji technickou složitost s praktickou implementací. Sbírka poznatků o AI, Web3 a softwarovém inženýrství.",
+        "sectionBadge": "Digitální archiv",
+        "search": "Hledat články...",
+        "readTime": "min čtení",
+        "readMore": "Číst příspěvek",
+        "back": "Zpět na blog",
+        "noResults": "Nebyly nalezeny žádné články",
+        "categories": {
+            "applied-ai": "Aplikovaná AI",
+            "software-development": "Vývoj softwaru",
+            "about-me": "O mně",
+            "more": "Více"
+        }
+    },
+    "gallery": {
+        "title": "Vizuální archiv",
+        "subtitle": "Pečlivě vybraná sbírka projektových výstupů, technické dokumentace a tvůrčích vizuálních experimentů.",
+        "filter": {
+            "all": "Vše",
+            "image": "Fotky",
+            "video": "Videa"
+        },
+        "viewMedia": "Zobrazit média"
+    },
+    "chatbot": {
+        "title": "AI Asistent",
+        "subtitle": "Zeptejte se mě na Mateje",
+        "placeholder": "Napište zprávu...",
+        "greeting": "Ahoj! Jsem AI asistent pro **{name}**. 👋\n\nMohu odpovědět na otázky ohledně:\n- Dovedností a technických znalostí\n- Projektů a práce\n- Zkušeností\n- Vzdělání\n- A dalšího!\n\nNa co se chcete zeptat?",
+        "suggestions": [
+            "Jaké jsou vaše hlavní dovednosti?",
+            "Řekněte mi o svém nejlepším projektu",
+            "Jaké máte pracovní zkušenosti?",
+            "Jaké máte znalosti v oblasti AI?"
+        ],
+        "error": "Došlo k chybě. Zkuste to prosím znovu.",
+        "invalidResponse": "Neplatná odpověď ze serveru.",
+        "unknownError": "Došlo k neznámé chybě.",
+        "retry": "Zkusit znovu",
+        "inputHint": "Enter pro odeslání, Shift+Enter pro nový řádek",
+        "close": "Zavřít chat"
+    },
+    "metadata": {
+        "title": "Matej Jošťák | Full Stack Developer",
+        "description": "Matej Jošťák — full stack developer vytvářející software na míru, mobilní a webové aplikace, weby a rezervační systémy.",
+        "ogLocale": "cs_CZ",
+        "profileAlt": "Portrét Mateje Jošťáka"
+    },
+    "profileStats": {
+        "badge": "Profesní statistiky",
+        "lines": [
+            "Weby, které prodávají. Aplikace, které fungují.",
+            "Systémy, které přijímají rezervace.",
+            "Software, mobilní i webové aplikace —",
+            "a čísla, která stojí za mou prací."
+        ],
+        "items": {
+            "projects": {
+                "label": "Dokončených projektů",
+                "cta": "Zobrazit projekty"
+            },
+            "experience": {
+                "label": "Praxe v oboru",
+                "suffix": "{count, plural, one { rok} few { roky} other { let}}",
+                "cta": "Prozkoumat cestu"
+            }
+        }
+    },
+    "features": {
+        "label": "OBLAST",
+        "items": [
+            {
+                "heading": "Webové aplikace a weby",
+                "description": "Rychlé, moderní weby a webové aplikace — od prezentačních webů po komplexní webové platformy s administrátorským rozhraním a integracemi.",
+                "skills": [
+                    "Next.js & React",
+                    "TypeScript",
+                    "Responzivní design",
+                    "SEO",
+                    "CMS",
+                    "Webové platformy"
+                ]
+            },
+            {
+                "heading": "Mobilní aplikace",
+                "description": "Aplikace pro iOS a Android, které působí nativně, propojují se s vaším backendem a jsou připravené pro App Store i Google Play.",
+                "skills": [
+                    "iOS & Android",
+                    "Multiplatformní vývoj",
+                    "Push notifikace",
+                    "Offline režim",
+                    "Napojení na API",
+                    "Vydání do obchodů"
+                ]
+            },
+            {
+                "heading": "Rezervační systémy a software na míru",
+                "description": "Online rezervační systémy a software šitý na míru — rezervace, platby, notifikace a nástroje pro zázemí firmy přizpůsobené tomu, jak vaše firma funguje.",
+                "skills": [
+                    "Online rezervace",
+                    "Platby",
+                    "Administrace",
+                    "Notifikace",
+                    "Backend & API",
+                    "Integrace"
+                ]
+            }
+        ],
+        "bridgeHeading": "Objevte mou nejnovější práci a kreativní řešení, \nkterá vdechují nápadům život",
+        "bridgeSub": "POSUŇTE PRO PROZKOUMÁNÍ",
+        "collabIntro": "Ve spolupráci s"
+    },
+    "projectsShowcase": {
+        "page": "Stránka",
+        "viewMore": "Zobrazit více",
+        "visit": "Navštívit web",
+        "cta": "Začít projekt",
+        "inCollaboration": "s {partner}",
+        "items": {
+            "moodle": {
+                "category": "E-learning • Backend",
+                "description": "Vývoj platformy Moodle pro ČVUT FEL v rámci CZM ČVUT FEL."
+            },
+            "sabiraliev": {
+                "category": "Osobní značka • Web",
+                "description": "Osobní web pro kouče lidského výkonu, vytvořený ve spolupráci s PNH Media."
+            },
+            "doktorzub": {
+                "category": "Zdravotnictví • Web a rezervace",
+                "description": "Web estetické zubní ordinace s online rezervacemi a kalkulátorem cen, vytvořený s PNH Media."
+            },
+            "kukidream": {
+                "category": "E-commerce • Web",
+                "description": "Web značky řemeslné zmrzliny s e-shopem a cateringem, vytvořený ve spolupráci s PNH Media."
+            }
+        }
+    },
+    "journey": {
+        "title": "Profesní cesta",
+        "subtitle": "Časová osa rolí, odpovědností a profesního růstu.",
+        "viewDetails": "Zobrazit detaily",
+        "items": {
+            "czm-backend": {
+                "role": "Stážista — Backend Developer",
+                "company": "CZM FEL ČVUT",
+                "description": "Vývoj backendu univerzitních systémů v Centru znalostního managementu (CZM) Fakulty elektrotechnické ČVUT."
+            },
+            "czm-techlead": {
+                "role": "Tech Lead",
+                "company": "CZM FEL ČVUT",
+                "description": "Vedení technického směřování vývojářského týmu — architektonická rozhodnutí, code review a dodávka univerzitních systémů."
+            },
+            "pnh-fullstack": {
+                "role": "Full Stack Developer",
+                "company": "PNH Media",
+                "description": "Full stack vývoj webů, webových aplikací a rezervačních systémů pro klienty PNH Media."
+            }
+        }
+    }
+}

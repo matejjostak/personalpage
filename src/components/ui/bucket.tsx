@@ -1,33 +1,22 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
-import { BrainCircuit, Database, Code2 } from "lucide-react";
+import { Globe, Smartphone, CalendarCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import ImageTrail from "@/components/ImageTrail";
 
+// Texts come from messages: about.chips[index]
 const INITIAL_CHIPS = [
-  {
-    id: 1,
-    title: "AI Engineer",
-    description: "Architect intelligent systems",
-    icon: BrainCircuit,
-  },
-  {
-    id: 2,
-    title: "Data Engineer",
-    description: "Building scalable pipelines",
-    icon: Database,
-  },
-  {
-    id: 3,
-    title: "Software Engineer",
-    description: "Crafting robust applications",
-    icon: Code2,
-  },
+  { id: 1, index: 0, icon: Globe },
+  { id: 2, index: 1, icon: Smartphone },
+  { id: 3, index: 2, icon: CalendarCheck },
 ];
 
 export default function Bucket({ trailImages }: { trailImages?: string[] }) {
   const [items, setItems] = useState(INITIAL_CHIPS);
+  const t = useTranslations("about");
+  const chipTexts = t.raw("chips") as { title: string; description: string }[];
 
   const isMobile = useIsMobile();
   useEffect(() => {
@@ -859,10 +848,10 @@ export default function Bucket({ trailImages }: { trailImages?: string[] }) {
                     </div>
                     <div className="flex flex-col gap-0.5 text-left">
                       <span className="text-sm font-medium text-foreground leading-none">
-                        {chip.title}
+                        {chipTexts[chip.index]?.title}
                       </span>
                       <span className="text-xs text-muted-foreground ">
-                        {chip.description}
+                        {chipTexts[chip.index]?.description}
                       </span>
                     </div>
                   </motion.div>

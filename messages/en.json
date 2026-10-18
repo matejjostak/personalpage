@@ -32,11 +32,19 @@
             "volume4": "Volume IV: Creative Output",
             "preview": "Preview Mode",
             "idRef": "ID_REF"
-        }
+        },
+        "language": "Language",
+        "languages": {
+            "cs": "Čeština",
+            "sk": "Slovenčina",
+            "en": "English"
+        },
+        "projectsSection": "Projects",
+        "journeySection": "Journey"
     },
     "hero": {
         "greeting": "Welcome to my digital space",
-        "subtitle": "Full Stack Developer • AI Engineer • Data Scientist",
+        "subtitle": "Full Stack Developer • Mobile & Web Apps • Booking Systems",
         "cta": {
             "primary": "Explore Projects",
             "secondary": "Get in Touch",
@@ -44,13 +52,27 @@
         },
         "badge": "Available for opportunities",
         "scroll": "Scroll Down",
-        "role": "Software Engineer",
-        "description": "Building intelligent systems at the intersection of <span class='text-primary font-semibold'>AI</span>, <span class='text-secondary font-semibold'>Engineering</span>, and <span class='text-accent font-semibold'>Scalable Architecture</span>."
+        "role": "Full Stack Developer",
+        "description": "Building <span class='text-primary font-semibold'>custom software</span>, <span class='text-secondary font-semibold'>web & mobile apps</span> and <span class='text-accent font-semibold'>booking systems</span>.",
+        "intro": "Hi, I'm {name}. I build custom software, web and mobile apps.",
+        "line1": "WEB & MOBILE",
+        "line2a": "SOFT",
+        "line2b": "WARE",
+        "line3a": "EN",
+        "line3b": "GINEER",
+        "collab": "Open to collaboration — in Czech, Slovak and English.",
+        "location": "PRAGUE, CZ — 2026",
+        "contactCta": "Contact me",
+        "tooltipContact": "Start a project",
+        "tooltipProjects": "See my projects",
+        "availability": "AVAILABLE FOR NEW PROJECTS",
+        "profileTitle": "Full Stack Developer",
+        "profileDescription": "{name} is a full stack developer building custom software, mobile and web applications, websites and booking systems — from the first idea to a production launch."
     },
     "about": {
         "title": "About Me",
-        "subtitle": "Tech Explorer & Problem Solver",
-        "description": "A passionate tech explorer specializing in Full Stack Development, Artificial Intelligence, and Data Science. Currently diving deep into AI Agents and Blockchain technology.",
+        "subtitle": "Full Stack Developer",
+        "description": "Full stack developer focused on custom software, mobile and web applications, websites and booking systems.",
         "stats": {
             "experience": "Years Learning",
             "projects": "Projects Done",
@@ -63,18 +85,20 @@
         "leadIn": {
             "label": "WHAT I DO",
             "tagline": "CORE FOCUS",
-            "headlineAI": "Applied AI.",
-            "headlineData": "Scalable Data.",
-            "headlineSoftware": "Robust software engineering",
-            "thesis": "I build intelligent systems and the <span class='text-primary italic font-serif-elegant font-normal'>data infrastructure</span> that makes them reliable at scale.",
-            "scope": "Focusing on predictive models, optimized data processing, and RAG pipelines designed for production environments and measurable performance.",
-            "bridging": "Bridging labs and live systems.",
-            "integration": "Beyond models, I architect full-stack ecosystems: secure backends, robust data architectures, and scalable pipelines.",
-            "signature": "Azril",
-            "role": "AI, Data & Software Engineer",
+            "headlineAI": "Web & mobile apps.",
+            "headlineData": "Booking systems.",
+            "headlineSoftware": "Software built to measure",
+            "thesis": "I build <span class='text-primary italic font-serif-elegant font-normal'>custom software</span>, mobile and web applications, websites and booking systems that businesses actually use every day.",
+            "scope": "Websites, web applications, iOS & Android apps and online booking systems — designed for real clients, real traffic and measurable results.",
+            "bridging": "From the first idea to launch.",
+            "integration": "Beyond the interface I deliver the whole stack: backend & API, databases, payments, notifications and admin dashboards.",
+            "signature": "Matej Jošťák",
+            "role": "Software • Mobile • Web • Booking Systems",
             "aboutMe": "About Me",
             "scroll": "Scroll to Explore",
-            "shortStory": "My Short Story"
+            "shortStory": "My Short Story",
+            "scopeLabel": "Scope & Platform",
+            "integrationLabel": "Integration"
         },
         "coreEngineering": {
             "label": "Core Engineering",
@@ -99,10 +123,10 @@
             }
         },
         "profile": {
-            "title": "Architecting Scalable Systems <br /> Where Intelligence Meets Engineering.",
+            "title": "Building software that works <br /> for real people and real businesses.",
             "narrativeLabel": "Core Narrative",
-            "narrative": "As an Information Technology student specializing in Artificial Intelligence and Software Engineering, I focus on building systems that bridge research foundations with production-ready implementation.",
-            "narrative2": "My work combines algorithmic thinking, backend engineering, and scalable architecture to deliver solutions that are intelligent, reliable, and built for real-world impact.",
+            "narrative": "I'm Matej Jošťák, a full stack developer. I design and build custom software, mobile and web applications, websites and booking systems.",
+            "narrative2": "I work on projects at CZM ČVUT FEL and in collaboration with PNH Media and PNH LIMITLESS — combining clean backend engineering with interfaces that are pleasant to use.",
             "pillars": {
                 "reliable": {
                     "title": "Robust by Design",
@@ -185,7 +209,22 @@
                 }
             ],
             "discoverMore": "Discover More"
-        }
+        },
+        "techStackTitle": "Tech Stack & Ecosystem",
+        "chips": [
+            {
+                "title": "Web Developer",
+                "description": "Websites & web applications"
+            },
+            {
+                "title": "Mobile Developer",
+                "description": "iOS & Android apps"
+            },
+            {
+                "title": "Booking Systems",
+                "description": "Online reservations & payments"
+            }
+        ]
     },
     "projects": {
         "title": "Projects",
@@ -345,29 +384,29 @@
             "subtitle": "Have an idea? Let's build something extraordinary together.",
             "ticker": {
                 "build": "Let's Build Something Amazing · ",
-                "freelance": "Available for Freelance · "
+                "freelance": "Available for New Projects · "
             }
         },
         "faqData": [
             {
-                "q": "What is your main area of expertise?",
-                "a": "As an Information Technology student at Telkom University and a Research Assistant at the Cyber Physical System Laboratory, I specialize in the intersection of Artificial Intelligence (Computer Vision & Deep Learning), Full-stack Development (Next.js & Node.js), and emerging Blockchain/Web3 technologies."
+                "q": "What do you focus on?",
+                "a": "I build custom software, mobile and web applications, websites and booking systems — from the first idea and design to backend, deployment and maintenance."
             },
             {
-                "q": "Are you available for research or freelance collaborations?",
-                "a": "Absolutely. I am currently active in AI research at the CPS Lab and HUMIC Research Center, but I'm always open to innovative freelance projects, internships, or technical collaborations that bridge innovation with strategic execution."
+                "q": "Are you available for new projects?",
+                "a": "Yes. I work on projects independently and in collaboration with PNH Media and PNH LIMITLESS. Feel free to reach out with your idea."
             },
             {
-                "q": "What is your typical tech stack for production?",
-                "a": "For AI projects, I primarily use Python with TensorFlow, PyTorch, and YOLO. For web applications, my go-to is the T3-style stack: Next.js, TypeScript, and Tailwind CSS, often integrated with AI Agents or Smart Contracts where appropriate."
+                "q": "What technologies do you use?",
+                "a": "Mostly TypeScript, React, Next.js and Node.js for web, React Native for mobile apps, and PostgreSQL with Prisma for data — but I always choose the stack based on the project."
             },
             {
-                "q": "Do you have experience with enterprise or lab projects?",
-                "a": "Yes, I've served as a System Analyst and AI Developer in various research-driven environments. I've architected everything from AIoT platforms and attack detection systems to student practicum modules for global audiences."
+                "q": "Can you build a booking system for my business?",
+                "a": "Yes. I build online booking systems including availability, payments, e-mail/SMS notifications and an admin dashboard for managing reservations."
             },
             {
-                "q": "How can we start a partnership or project?",
-                "a": "The most efficient way is to use the contact form above or reach out directly via email at azril4974@gmail.com. I'm usually able to respond within 24 hours to discuss how my technical skill set can add value to your initiatives."
+                "q": "How do we start?",
+                "a": "Use the contact form above and describe your project. I'll get back to you, we'll clarify the scope and I'll prepare an offer."
             }
         ]
     },
@@ -376,38 +415,43 @@
         "madeWith": "Made with",
         "more": "More",
         "marquee": [
-            "Open to Opportunities",
-            "Frontend Development",
-            "Backend Architecture",
-            "UI/UX Design",
-            "Creative Coding",
-            "System Optimization"
+            "Open to New Projects",
+            "Web Applications",
+            "Mobile Apps",
+            "Booking Systems",
+            "Custom Software",
+            "Websites"
         ],
         "cta": {
             "title": "Let's Work",
             "titleHighlight": "Together",
-            "subtitle": "Have a project in mind? Let's build something extraordinary that solves real problems."
+            "subtitle": "Have a project in mind? Let's build a website, app or booking system that solves real problems."
         },
         "links": "LINKS",
         "socials": "SOCIALS",
         "localTime": "LOCAL TIME",
         "version": "VERSION",
-        "versionEdition": "2026 © Edition"
+        "versionEdition": "2026 © Edition",
+        "billing": "BILLING",
+        "ico": "Company ID (IČO)",
+        "dic": "VAT ID (DIČ)",
+        "location": "Prague, Czech Republic",
+        "email": "Email"
     },
     "ctaSection": {
         "title": "Let's Build Something",
         "together": "Together",
-        "subtitle": "Open to strategic collaborations in AI driven systems and scalable full Stack Engineering. Let’s transform ambitious ideas into production ready solutions.",
+        "subtitle": "Open to new projects: custom software, mobile and web applications, websites and booking systems. Let's turn your idea into a product that works.",
         "start": "Hire Me",
-        "work": "View My Resume",
+        "work": "View Projects",
         "words": {
             "amazing": "Amazing",
             "innovative": "Innovative",
-            "intelligent": "Intelligent",
+            "intelligent": "Reliable",
             "creative": "Creative"
         },
-        "ribbon1": "Next.js • React • Python • PyTorch • Pandas • TypeScript • Node.js • Scikit-Learn • TensorFlow • SQL",
-        "ribbon2": "Software Engineer • AI Engineer • Data Scientist • Data Analyst • Machine Learning Engineer • Backend Developer • Full Stack Engineer • NLP Engineer • Data Engineer • Web Developer"
+        "ribbon1": "Next.js • React • TypeScript • React Native • Node.js • PostgreSQL • Prisma • Tailwind CSS • Docker • REST API",
+        "ribbon2": "Full Stack Developer • Web Developer • Mobile Developer • Backend Developer • Booking Systems • Custom Software • Websites • Tech Lead"
     },
     "stats": {
         "systemStatus": "System Status: Analytics Active",
@@ -431,7 +475,7 @@
     },
     "projectHeader": {
         "title": "Architecting Digital Reality",
-        "subtitle": "A curated showcase of technical innovation and creative engineering. Exploring the frontiers of <span class='font-bold text-foreground'>Artificial Intelligence</span>, Blockchain, Data, and Immersive Web experiences."
+        "subtitle": "A curated showcase of websites, web and mobile applications and booking systems."
     },
     "common": {
         "loading": "Loading...",
@@ -497,7 +541,7 @@
     },
     "chatbot": {
         "title": "AI Assistant",
-        "subtitle": "Ask me about Azril",
+        "subtitle": "Ask me about Matej",
         "placeholder": "Type a message...",
         "greeting": "Hi! I'm an AI assistant for **{name}**. 👋\n\nI can answer questions about:\n- Skills & technical expertise\n- Projects and work\n- Experience\n- Education\n- And more!\n\nAnything you'd like to ask?",
         "suggestions": [
@@ -512,5 +556,122 @@
         "retry": "Try again",
         "inputHint": "Enter to send, Shift+Enter for newline",
         "close": "Close chat"
+    },
+    "metadata": {
+        "title": "Matej Jošťák | Full Stack Developer",
+        "description": "Matej Jošťák — full stack developer building custom software, mobile and web applications, websites and booking systems.",
+        "ogLocale": "en_US",
+        "profileAlt": "Portrait of Matej Jošťák"
+    },
+    "profileStats": {
+        "badge": "Professional Statistics",
+        "lines": [
+            "Websites that sell. Apps that work.",
+            "Systems that take bookings.",
+            "Software, mobile and web —",
+            "and the numbers behind the work."
+        ],
+        "items": {
+            "projects": {
+                "label": "Projects Completed",
+                "cta": "View Projects"
+            },
+            "experience": {
+                "label": "Professional Exp",
+                "suffix": "{count, plural, one { Year} other { Years}}",
+                "cta": "Explore Journey"
+            }
+        }
+    },
+    "features": {
+        "label": "FEATURE",
+        "items": [
+            {
+                "heading": "Web Apps & Websites",
+                "description": "Fast, modern websites and web applications — from presentation sites to complex web platforms with admin dashboards and integrations.",
+                "skills": [
+                    "Next.js & React",
+                    "TypeScript",
+                    "Responsive Design",
+                    "SEO",
+                    "CMS",
+                    "Web Platforms"
+                ]
+            },
+            {
+                "heading": "Mobile Applications",
+                "description": "iOS and Android applications that feel native, connect to your backend and are ready for the App Store and Google Play.",
+                "skills": [
+                    "iOS & Android",
+                    "Cross-platform",
+                    "Push Notifications",
+                    "Offline Mode",
+                    "API Integration",
+                    "Store Release"
+                ]
+            },
+            {
+                "heading": "Booking Systems & Custom Software",
+                "description": "Online booking systems and software built to measure — reservations, payments, notifications and back-office tools tailored to how your business works.",
+                "skills": [
+                    "Online Booking",
+                    "Payments",
+                    "Admin Dashboard",
+                    "Notifications",
+                    "Backend & API",
+                    "Integrations"
+                ]
+            }
+        ],
+        "bridgeHeading": "Discover my latest work and creative solutions \nthat bring ideas to life",
+        "bridgeSub": "SCROLL TO EXPLORE",
+        "collabIntro": "In collaboration with"
+    },
+    "projectsShowcase": {
+        "page": "Page",
+        "viewMore": "View More",
+        "visit": "Visit website",
+        "cta": "Start a project",
+        "inCollaboration": "with {partner}",
+        "items": {
+            "moodle": {
+                "category": "E-learning • Backend",
+                "description": "Development of the ČVUT FEL Moodle platform within CZM ČVUT FEL."
+            },
+            "sabiraliev": {
+                "category": "Personal Brand • Web",
+                "description": "Personal website for a human performance coach, built in collaboration with PNH Media."
+            },
+            "doktorzub": {
+                "category": "Healthcare • Web & Booking",
+                "description": "Aesthetic dental clinic website with online booking and price calculator, built with PNH Media."
+            },
+            "kukidream": {
+                "category": "E-commerce • Web",
+                "description": "Artisanal ice cream brand website with e-shop and catering, built in collaboration with PNH Media."
+            }
+        }
+    },
+    "journey": {
+        "title": "Professional Journey",
+        "subtitle": "A timeline of roles, responsibilities, and professional growth.",
+        "viewDetails": "View Details",
+        "items": {
+            "czm-backend": {
+                "role": "Backend Developer Intern",
+                "company": "CZM FEL ČVUT",
+                "description": "Backend development of university systems at the Centre for Knowledge Management (CZM) of the Faculty of Electrical Engineering, Czech Technical University."
+            },
+            "czm-techlead": {
+                "role": "Tech Lead",
+                "company": "CZM FEL ČVUT",
+                "description": "Leading the technical direction of the development team — architecture decisions, code reviews and delivery of university systems."
+            },
+            "pnh-fullstack": {
+                "role": "Full Stack Developer",
+                "company": "PNH Media",
+                "description": "Full stack development of websites, web applications and booking systems for PNH Media clients."
+            }
+        }
     }
 }

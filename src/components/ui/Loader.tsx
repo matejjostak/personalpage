@@ -1,41 +1,41 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import {
-  Brain, Network, Cpu, Database, Fingerprint, Zap,
-  Server, Code, Terminal, Layers, Shield, Workflow,
-  Lightbulb, Users, MessageSquare, Target, Compass, Briefcase
+  Zap, Globe, Code, Layout, Server, Database, Search,
+  Smartphone, Tablet, Bell, Layers, Rocket, WifiOff,
+  CalendarCheck, Clock, CreditCard, Users, BarChart3
 } from 'lucide-react';
 
-type LoaderType = 'ai' | 'software' | 'softskill' | 'default';
+type LoaderType = 'web' | 'mobile' | 'booking' | 'default';
 
 interface LoaderProps {
   type?: LoaderType;
 }
 
 const config = {
-  ai: [
-    { icon: Brain, label: "AI", color: "#ef4444" },
-    { icon: Network, label: "NN", color: "#3b82f6" },
-    { icon: Cpu, label: "LLM", color: "#eab308" },
-    { icon: Database, label: "DATA", color: "#22c55e" },
-    { icon: Fingerprint, label: "VISION", color: "#a855f7" },
-    { icon: Zap, label: "ML", color: "#f97316" }
+  web: [
+    { icon: Globe, label: "WEB", color: "#ef4444" },
+    { icon: Code, label: "CODE", color: "#3b82f6" },
+    { icon: Layout, label: "UI", color: "#eab308" },
+    { icon: Server, label: "API", color: "#22c55e" },
+    { icon: Database, label: "DB", color: "#a855f7" },
+    { icon: Search, label: "SEO", color: "#f97316" }
   ],
-  software: [
-    { icon: Server, label: "BACKEND", color: "#3b82f6" },
-    { icon: Code, label: "CODE", color: "#eab308" },
-    { icon: Terminal, label: "CLI", color: "#22c55e" },
-    { icon: Layers, label: "ARCH", color: "#ef4444" },
-    { icon: Shield, label: "SECURE", color: "#8b5cf6" },
-    { icon: Workflow, label: "CI/CD", color: "#06b6d4" }
+  mobile: [
+    { icon: Smartphone, label: "iOS", color: "#3b82f6" },
+    { icon: Tablet, label: "ANDROID", color: "#eab308" },
+    { icon: Bell, label: "PUSH", color: "#22c55e" },
+    { icon: Layers, label: "UI", color: "#ef4444" },
+    { icon: WifiOff, label: "OFFLINE", color: "#8b5cf6" },
+    { icon: Rocket, label: "STORE", color: "#06b6d4" }
   ],
-  softskill: [
-    { icon: Lightbulb, label: "IDEA", color: "#eab308" },
-    { icon: Users, label: "TEAM", color: "#3b82f6" },
-    { icon: MessageSquare, label: "TALK", color: "#22c55e" },
-    { icon: Target, label: "GOAL", color: "#ef4444" },
-    { icon: Compass, label: "SYSTEM", color: "#a855f7" },
-    { icon: Briefcase, label: "LEAD", color: "#f97316" }
+  booking: [
+    { icon: CalendarCheck, label: "BOOK", color: "#eab308" },
+    { icon: Clock, label: "SLOTS", color: "#3b82f6" },
+    { icon: CreditCard, label: "PAY", color: "#22c55e" },
+    { icon: Bell, label: "NOTIFY", color: "#ef4444" },
+    { icon: Users, label: "CLIENTS", color: "#a855f7" },
+    { icon: BarChart3, label: "ADMIN", color: "#f97316" }
   ],
   default: [
     { icon: Zap, label: "Start", color: "#00d2ff" },

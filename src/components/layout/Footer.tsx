@@ -21,12 +21,12 @@ import {
     X,
     Gamepad2,
     Music,
-    Bot,
-    Focus
+    Bot
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { portfolioData } from '@/data/portfolio';
+import { siteConfig } from '@/config/site';
 
 type SocialIconComponent = typeof Github;
 
@@ -100,15 +100,13 @@ export function Footer() {
     useEffect(() => {
         const updateTime = () => {
             const now = new Date();
-            const options: Intl.DateTimeFormatOptions = {
-                hour: 'numeric',
+            const timeString = new Intl.DateTimeFormat('cs-CZ', {
+                hour: '2-digit',
                 minute: '2-digit',
-                hour12: true,
-                timeZone: 'Asia/Jakarta'
-            };
-            const timeString = new Intl.DateTimeFormat('en-US', options).format(now);
-            // Jakarta is UTC+7
-            setLocalTime(`${timeString} UTC+7`);
+                timeZone: siteConfig.timeZone,
+                timeZoneName: 'short'
+            }).format(now);
+            setLocalTime(timeString);
         };
 
         updateTime();
@@ -205,7 +203,7 @@ export function Footer() {
                                             >
                                                 {copyrightIndex === 0
                                                     ? `${portfolioData.personal.name}.`
-                                                    : "All rights reserved."}
+                                                    : t('copyright')}
                                             </motion.span>
                                         )}
                                     </AnimatePresence>
@@ -220,26 +218,9 @@ export function Footer() {
                                         const Icon = socialIcons[social.icon];
                                         return (
                                             <Fragment key={social.platform}>
-                                                {social.platform === 'Twitter' && (
-                                                    <motion.a
-                                                        href="https://arfazrllworkspace.vercel.app/"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="p-1.5 rounded-full hover:bg-foreground/5 transition-all text-muted-foreground hover:text-foreground hover:scale-110 active:scale-95"
-                                                        aria-label="Workspace"
-                                                    >
-                                                        <Focus className="w-4 h-4" />
-                                                    </motion.a>
-                                                )}
                                                 <motion.a
                                                     key={social.platform}
-                                                    href={social.platform === 'Twitter' ? undefined : social.url}
-                                                    onClick={social.platform === 'Twitter' ? (e) => {
-                                                        e.preventDefault();
-                                                        window.dispatchEvent(new CustomEvent('portfolio:toggle-chatbot', {
-                                                            detail: { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-                                                        }));
-                                                    } : undefined}
+                                                    href={social.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="p-1.5 rounded-full hover:bg-foreground/5 transition-all text-muted-foreground hover:text-foreground hover:scale-110 active:scale-95"
@@ -274,6 +255,9 @@ export function Footer() {
                                 </motion.button>
                             </div>
                         </div>
+                        <p className="mt-3 pl-2 md:pl-4 text-[10px] md:text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                            {siteConfig.name} · {t('ico')}: {siteConfig.billing.ico} · {t('dic')}: {siteConfig.billing.dic}
+                        </p>
                     </div>
                 </div>
             </footer>
@@ -339,7 +323,7 @@ export function Footer() {
                                     <div className="w-full grid grid-cols-4 gap-x-[5vw] gap-y-[4vh]">
                                         <FooterColumn title={t('links')}>
                                             <FooterLink href="/">{tNav('home')}</FooterLink>
-                                            <FooterLink href="/resume">{tNav('resume')}</FooterLink>
+                                            {siteConfig.sections.subpages && <FooterLink href="/resume">{tNav('resume')}</FooterLink>}
                                             <FooterLink href="/contact">{tNav('contact')}</FooterLink>
                                             <AboutHoverMenu tNav={tNav} onExpandChange={setIsAboutExpanded} />
                                         </FooterColumn>
@@ -350,9 +334,11 @@ export function Footer() {
                                                 onMouseEnter={() => setIsEmailHovered(true)}
                                                 onMouseLeave={() => setIsEmailHovered(false)}
                                             >
-                                                <FooterLink href={`mailto:${portfolioData.personal.email}`}>Email</FooterLink>
+                                                {portfolioData.personal.email && (
+                                                    <FooterLink href={`mailto:${portfolioData.personal.email}`}>{t('email')}</FooterLink>
+                                                )}
                                                 <AnimatePresence>
-                                                    {isEmailHovered && (
+                                                    {isEmailHovered && portfolioData.personal.email && (
                                                         <motion.div
                                                             initial={{ opacity: 0, x: 5 }}
                                                             animate={{ opacity: 1, x: 0 }}
@@ -376,9 +362,9 @@ export function Footer() {
                                                     )}
                                                 </AnimatePresence>
                                             </div>
-                                            <FooterLink href={portfolioData.personal.socialLinks.find(s => s.platform === 'LinkedIn')?.url || '#'} target="_blank">LinkedIn</FooterLink>
-                                            <FooterLink href={portfolioData.personal.socialLinks.find(s => s.platform === 'Instagram')?.url || '#'} target="_blank">Instagram</FooterLink>
-                                            <FooterLink href={portfolioData.personal.socialLinks.find(s => s.platform === 'GitHub')?.url || '#'} target="_blank">GitHub</FooterLink>
+                                            {expandedSocials.map((social: SocialLink) => (
+                                                <FooterLink key={social.platform} href={social.url} target="_blank">{social.platform}</FooterLink>
+                                            ))}
                                         </FooterColumn>
 
                                         <FooterColumn title={t('localTime')}>
@@ -386,18 +372,24 @@ export function Footer() {
                                                 {localTime}
                                             </p>
                                             <a
-                                                href="https://www.google.com/maps/place/Jakarta,+Indonesia"
+                                                href="https://www.google.com/maps/place/Praha"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="text-zinc-900 dark:text-white text-[1.2vw] min-text-[14px] font-medium tracking-tight hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors inline-block"
                                             >
-                                                Jakarta, Indonesia
+                                                {t('location')}
                                             </a>
                                         </FooterColumn>
 
-                                        <FooterColumn title={t('version')}>
+                                        <FooterColumn title={t('billing')}>
                                             <p className="text-zinc-900 dark:text-white text-[1.2vw] min-text-[14px] font-medium tracking-tight">
-                                                {t('versionEdition')}
+                                                {siteConfig.name}
+                                            </p>
+                                            <p className="text-zinc-900 dark:text-white text-[1.2vw] min-text-[14px] font-medium tracking-tight">
+                                                {t('ico')}: {siteConfig.billing.ico}
+                                            </p>
+                                            <p className="text-zinc-900 dark:text-white text-[1.2vw] min-text-[14px] font-medium tracking-tight">
+                                                {t('dic')}: {siteConfig.billing.dic}
                                             </p>
                                         </FooterColumn>
                                     </div>
@@ -411,7 +403,7 @@ export function Footer() {
                                         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                                         className="text-[18vw] font-black leading-none text-zinc-900 dark:text-white tracking-tighter select-none text-center"
                                     >
-                                        ARFAZRLL
+                                        {siteConfig.shortName}
                                     </motion.h2>
                                 </div>
                             </div>
@@ -458,14 +450,20 @@ function AboutHoverMenu({ tNav, onExpandChange }: { tNav: (key: string) => strin
     const isMobile = useIsMobile();
     const [isOpen, setIsOpen] = useState(false);
 
-    const subLinks = [
-        { href: '/achievements', label: tNav('achievements') },
-        { href: '/skills', label: tNav('skills') },
-        { href: '/experience', label: tNav('experience') },
-        { href: '/projects', label: tNav('projects') },
-        { href: '/blog', label: tNav('blog') },
-        { href: '/gallery', label: tNav('gallery') },
-    ];
+    const { sections } = siteConfig;
+    const subLinks = sections.subpages
+        ? [
+            ...(sections.certifications ? [{ href: '/achievements', label: tNav('achievements') }] : []),
+            { href: '/skills', label: tNav('skills') },
+            { href: '/experience', label: tNav('experience') },
+            { href: '/projects', label: tNav('projects') },
+            ...(sections.latestStories ? [{ href: '/blog', label: tNav('blog') }] : []),
+            ...(sections.journal ? [{ href: '/gallery', label: tNav('gallery') }] : []),
+        ]
+        : [
+            { href: '/#projects', label: tNav('projectsSection') },
+            { href: '/#journey', label: tNav('journeySection') },
+        ];
 
     const active = isMobile ? isOpen : isHovered;
 

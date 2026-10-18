@@ -4,6 +4,8 @@ import { ArrowUp, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence, useMotionValue, useTransform, animate, useInView } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { siteConfig } from "@/config/site";
 
 function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const count = useMotionValue(1);
@@ -24,49 +26,23 @@ function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) 
 export default function Testimonial1() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  interface StatItem {
-    value: number;
-    decimals: number;
-    suffix: string;
-    label: string;
-    href: string;
-    cta: string;
-  }
+  const t = useTranslations("profileStats");
 
-  const stats: StatItem[] = [
-    {
-      value: 3.62,
-      decimals: 2,
-      suffix: "/4.0",
-      label: "Current GPA",
-      href: "/resume",
-      cta: "View Resume",
-    },
-    {
-      value: 20,
-      decimals: 0,
-      suffix: "+",
-      label: "Projects Completed",
-      href: "/projects",
-      cta: "View Projects",
-    },
-    {
-      value: 2,
-      decimals: 0,
-      suffix: " Years",
-      label: "Professional Exp",
-      href: "/experience",
-      cta: "Explore Career",
-    },
-    {
-      value: 34,
-      decimals: 0,
-      suffix: "+",
-      label: "Tech & Tools",
-      href: "/skills",
-      cta: "See Skills",
-    },
+  const stats = siteConfig.stats.map((stat) => ({
+    ...stat,
+    decimals: 0,
+    label: t(`items.${stat.key}.label`),
+    cta: t(`items.${stat.key}.cta`),
+    unit: stat.key === "experience" ? t("items.experience.suffix", { count: stat.value }) : stat.suffix,
+  }));
+
+  const lineStyles = [
+    { color: "#6366f1", delay: 0 },
+    { color: "#10b981", delay: 0.15 },
+    { color: "#f59e0b", delay: 0.3 },
+    { color: "#ef4444", delay: 0.45 },
   ];
+  const lines = (t.raw("lines") as string[]).map((text, i) => ({ text, ...lineStyles[i % lineStyles.length] }));
 
   return (
     <div className="bg-white dark:bg-black min-h-screen w-full grid place-content-center py-16 px-4 md:px-8 lg:px-16 relative">
@@ -89,18 +65,13 @@ export default function Testimonial1() {
               />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
             </span>
-            Professional Statistics
+            {t("badge")}
           </div>
         </div>
 
         {/* Main Heading with Refined Block Reveal Animation */}
         <div className="text-center max-w-5xl mx-auto relative text-neutral-900 dark:text-white px-4 space-y-1 md:space-y-2">
-          {[
-            { text: "Data that speaks. AI that reasons.", color: "#6366f1", delay: 0 },
-            { text: "Software that ships.", color: "#10b981", delay: 0.15 },
-            { text: "Three disciplines, one engineer", color: "#f59e0b", delay: 0.3 },
-            { text: "and the numbers behind the work.", color: "#ef4444", delay: 0.45 }
-          ].map((line, i) => (
+          {lines.map((line, i) => (
             <div key={i} className="relative block overflow-hidden py-1.5">
               <motion.h1
                 initial={{ opacity: 0 }}
@@ -138,13 +109,13 @@ export default function Testimonial1() {
         </div>
 
         {/* Glassmorphic Stats Bar */}
-        <div className="sm:flex grid grid-cols-2 gap-8 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl mt-12 w-full mx-auto px-8 py-10 border rounded-2xl border-white/20 dark:border-white/5 shadow-2xl relative overflow-hidden">
+        <div className="sm:flex grid grid-cols-2 gap-8 max-w-3xl bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl mt-12 w-full mx-auto px-8 py-10 border rounded-2xl border-white/20 dark:border-white/5 shadow-2xl relative overflow-hidden">
           {/* Subtle Background Glow inside the bar */}
           <div className="absolute top-0 left-1/4 w-1/2 h-full bg-blue-500/5 blur-[100px] pointer-events-none" />
 
           {stats.map((stat, index) => (
             <Link
-              key={stat.label}
+              key={stat.key}
               href={stat.href}
               className="flex-1 relative"
               onMouseEnter={() => setHoveredIndex(index)}
@@ -161,7 +132,7 @@ export default function Testimonial1() {
                   </span>
                   <div className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tighter flex items-baseline">
                     <Counter value={stat.value} decimals={stat.decimals} />
-                    <span className="text-lg sm:text-2xl ml-0.5">{stat.suffix}</span>
+                    <span className="text-lg sm:text-2xl ml-0.5">{stat.unit}</span>
                   </div>
                 </div>
 

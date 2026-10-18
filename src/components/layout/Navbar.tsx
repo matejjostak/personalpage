@@ -3,15 +3,60 @@
 import { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
-import { Menu, X, Moon, Sun, Globe, ChevronDown, Focus } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { Menu, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 
 import CardNav from '@/components/ui/CardNav';
 import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler';
 import { usePreloadState } from '@/components/ui/arc-preloader-hero';
+import { siteConfig } from '@/config/site';
+import { locales, LOCALE_COOKIE, type Locale } from '@/i18n/settings';
+
+// Short labels shown in the switcher (Czech is conventionally shown as "CZ")
+const LOCALE_LABELS: Record<Locale, string> = { cs: 'CZ', sk: 'SK', en: 'EN' };
+
+function useChangeLocale() {
+    const router = useRouter();
+    return useCallback((locale: Locale) => {
+        document.cookie = `${LOCALE_COOKIE}=${locale};path=/;max-age=31536000;samesite=lax`;
+        router.refresh();
+    }, [router]);
+}
+
+function LanguageSwitcher({ className }: { className?: string }) {
+    const t = useTranslations('navigation');
+    const currentLocale = useLocale();
+    const changeLocale = useChangeLocale();
+
+    return (
+        <div
+            role="group"
+            aria-label={t('language')}
+            className={cn('flex items-center rounded-full bg-muted/80 p-1', className)}
+        >
+            {locales.map((locale) => (
+                <button
+                    key={locale}
+                    type="button"
+                    onClick={() => changeLocale(locale)}
+                    aria-pressed={currentLocale === locale}
+                    title={t(`languages.${locale}`)}
+                    className={cn(
+                        'px-2.5 py-1 rounded-full text-[11px] font-black tracking-widest transition-colors',
+                        currentLocale === locale
+                            ? 'bg-foreground text-background'
+                            : 'text-muted-foreground hover:text-foreground'
+                    )}
+                >
+                    {LOCALE_LABELS[locale]}
+                </button>
+            ))}
+        </div>
+    );
+}
 
 function Clock() {
     const [time, setTime] = useState<string>('');
@@ -45,15 +90,18 @@ function Clock() {
 // Sub-links for the "About" dropdown
 const useNavItems = () => {
     const t = useTranslations('navigation.menu');
+    const tNav = useTranslations('navigation');
+    // The subpages still contain the previous author's content — hidden until rewritten.
+    if (!siteConfig.sections.subpages) return [];
     return [
         {
-            label: "About",
+            label: tNav('about'),
             links: [
-                { label: t('achievements'), href: "/achievements", description: t('achievementsDesc') },
+                ...(siteConfig.sections.certifications ? [{ label: t('achievements'), href: "/achievements", description: t('achievementsDesc') }] : []),
                 { label: t('skills'), href: "/skills", description: t('skillsDesc') },
                 { label: t('experience'), href: "/experience", description: t('experienceDesc') },
                 { label: t('projects'), href: "/projects", description: t('projectsDesc') },
-                { label: t('blog'), href: "/blog", description: t('blogDesc') },
+                ...(siteConfig.sections.latestStories ? [{ label: t('blog'), href: "/blog", description: t('blogDesc') }] : []),
             ]
         }
     ];
@@ -71,7 +119,6 @@ export function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [lastScrollY, setLastScrollY] = useState(0);
     const [mounted, setMounted] = useState(false);
-    const [currentLocale, setCurrentLocale] = useState('en');
     
     // Consume preload state directly from context
     const { isPreloading: isPreloadActive } = usePreloadState();
@@ -80,8 +127,6 @@ export function Navbar() {
 
     useEffect(() => {
         setMounted(true);
-        const locale = document.cookie.split('; ').find(row => row.startsWith('locale='))?.split('=')[1] || 'en';
-        setCurrentLocale(locale);
     }, []);
 
     // Lock body scroll when menu is open
@@ -119,13 +164,6 @@ export function Navbar() {
     const toggleMenu = useCallback(() => {
         setIsMenuOpen((prev) => !prev);
     }, []);
-
-    const toggleLocale = useCallback(() => {
-        const newLocale = currentLocale === 'en' ? 'id' : 'en';
-        document.cookie = `locale=${newLocale};path=/;max-age=31536000`;
-        setCurrentLocale(newLocale);
-        window.location.reload();
-    }, [currentLocale]);
 
     const closeMenu = useCallback(() => {
         setIsMenuOpen(false);
@@ -186,11 +224,27 @@ export function Navbar() {
                                 <span className="relative z-10">{t('home')}</span>
                             </Link>
 
-                            <CardNav
-                                items={navItems}
-                                theme={isDark ? 'dark' : 'light'}
-                                pathname={pathname}
-                            />
+                            {navItems.length > 0 && (
+                                <CardNav
+                                    items={navItems}
+                                    theme={isDark ? 'dark' : 'light'}
+                                    pathname={pathname}
+                                />
+                            )}
+
+                            <Link
+                                href="/#projects"
+                                className="relative px-5 py-2 text-sm font-bold transition-all duration-300 rounded-full text-muted-foreground hover:text-foreground"
+                            >
+                                <span className="relative z-10">{t('projectsSection')}</span>
+                            </Link>
+
+                            <Link
+                                href="/#journey"
+                                className="relative px-5 py-2 text-sm font-bold transition-all duration-300 rounded-full text-muted-foreground hover:text-foreground"
+                            >
+                                <span className="relative z-10">{t('journeySection')}</span>
+                            </Link>
 
                             {/* CONTACT (Direct Link) */}
                             <Link
@@ -206,26 +260,7 @@ export function Navbar() {
 
                         {/* Controls */}
                         <div className="flex items-center gap-2 md:gap-3">
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="p-2 md:p-2.5 rounded-full bg-muted/80 hover:bg-muted transition-colors"
-                                aria-label="Focus mode"
-                            >
-                                <Link href="https://arfazrllworkspace.vercel.app/" target="_blank" rel="noopener noreferrer">
-                                    <Focus className="w-4 h-4" />
-                                </Link>
-                            </motion.button>
-
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                onClick={toggleLocale}
-                                className="p-2 md:p-2.5 rounded-full bg-muted/80 hover:bg-muted transition-colors"
-                                aria-label="Toggle language"
-                            >
-                                <Globe className="w-4 h-4" />
-                            </motion.button>
+                            <LanguageSwitcher className="hidden sm:flex" />
 
                             {mounted && (
                                 <AnimatedThemeToggler />
@@ -286,6 +321,22 @@ export function Navbar() {
                                     </Link>
 
                                     <Link
+                                        href="/#projects"
+                                        onClick={closeMenu}
+                                        className="text-3xl font-black text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                        {t('projectsSection')}
+                                    </Link>
+
+                                    <Link
+                                        href="/#journey"
+                                        onClick={closeMenu}
+                                        className="text-3xl font-black text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                        {t('journeySection')}
+                                    </Link>
+
+                                    <Link
                                         href="/contact"
                                         onClick={closeMenu}
                                         className="text-3xl font-black text-muted-foreground hover:text-foreground transition-colors"
@@ -323,12 +374,7 @@ export function Navbar() {
                                     transition={{ delay: 0.5 }}
                                     className="flex items-center gap-4 mt-12"
                                 >
-                                    <button
-                                        onClick={toggleLocale}
-                                        className="px-6 py-3 rounded-full glass-card text-sm font-medium hover:bg-muted/50 transition-colors"
-                                    >
-                                        {currentLocale === 'en' ? 'English' : 'Indonesia'}
-                                    </button>
+                                    <LanguageSwitcher />
                                     {mounted && (
                                         <AnimatedThemeToggler
                                             className="px-6 py-6 glass-card text-sm font-medium hover:bg-muted/50 flex items-center gap-2"

@@ -238,7 +238,7 @@ function FAQSection() {
         <div className="w-full max-w-6xl mx-auto py-20 px-4 md:px-8">
             <div className="flex flex-col items-center mb-16 relative z-10 text-center">
 
-                <h2 className="text-4xl md:text-6xl font-black tracking-tighter mb-4">Frequently Asked Questions</h2>
+                <h2 className="text-4xl md:text-6xl font-black tracking-tighter mb-4">{t('faq.title')}</h2>
                 <div className="h-1 w-20 bg-primary/20 rounded-full" />
             </div>
 
@@ -313,8 +313,11 @@ export default function ContactPage() {
         };
     };
 
-    const row1Real = ['linkedin', 'github', 'instagram'].map(getSocialItem);
-    const row2Real = ['twitter', 'discord', 'spotify'].map(getSocialItem);
+    // Only show platforms that actually have a profile set in portfolioData.personal.socialLinks
+    const hasProfile = (platform: string) =>
+        portfolioData.personal.socialLinks.some(l => l.platform.toLowerCase() === platform);
+    const row1Real = ['linkedin', 'github', 'instagram'].filter(hasProfile).map(getSocialItem);
+    const row2Real = ['twitter', 'discord', 'spotify'].filter(hasProfile).map(getSocialItem);
 
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
@@ -407,8 +410,8 @@ export default function ContactPage() {
                                 viewport={{ once: true }}
                             >
                                 <div className="flex flex-col gap-1">
-                                    <SocialTicker items={row1Real} direction="right" speed={50} isLowPowerMode={isLowPowerMode} />
-                                    <SocialTicker items={row2Real} direction="left" speed={50} isLowPowerMode={isLowPowerMode} />
+                                    {row1Real.length > 0 && <SocialTicker items={row1Real} direction="right" speed={50} isLowPowerMode={isLowPowerMode} />}
+                                    {row2Real.length > 0 && <SocialTicker items={row2Real} direction="left" speed={50} isLowPowerMode={isLowPowerMode} />}
                                 </div>
                             </motion.div>
 

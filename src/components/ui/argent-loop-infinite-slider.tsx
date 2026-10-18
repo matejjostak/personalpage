@@ -1,63 +1,18 @@
 import * as React from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { ArrowRight, ChevronDown, Github, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import MagneticEffect from "@/components/ui/MagneticEffect";
 
-interface ProjectData {
-  title: string;
-  image: string;
-  category: string;
-  year: string;
-  description: string;
-  slug: string;
-}
-
-const PROJECT_DATA: ProjectData[] = [
-  {
-    title: "Browser Automation Agent",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop&fm=webp",
-    category: "AI & Automation",
-    year: "2026",
-    description: "AI-driven browser interaction & testing engine.",
-    slug: "browser-automation-agent"
-  },
-  {
-    title: "Swarm AI Blog Writer",
-    image: "/project/swarmaiblogwriter1.webp",
-    category: "AI & Content",
-    year: "2025",
-    description: "Multi-agent orchestration for research-backed content.",
-    slug: "swarm-ai-blog-writer"
-  },
-  {
-    title: "Creative Portfolio Website",
-    image: "/project/creativeportfoliowebsite1.webp",
-    category: "Creative Tech",
-    year: "2025",
-    description: "Immersive 3D portfolio with WebGL shaders.",
-    slug: "creative-portfolio-website"
-  },
-  {
-    title: "SNBTIn Platform",
-    image: "/project/snbtinplatformpersiapansnbt20251.webp",
-    category: "EdTech",
-    year: "2025",
-    description: "Leading e-learning platform for SNBT preparation.",
-    slug: "snbtin-platform"
-  },
-  {
-    title: "Terraflow Platform",
-    image: "/project/terraflowplatform1.webp",
-    category: "IoT & Embedded",
-    year: "2025",
-    description: "Enterprise IoT solution for precision agriculture.",
-    slug: "terraflow-platform"
-  },
-];
+// Projects shown in the slider. Values in siteConfig.projects,
+// texts (category, description) in messages under projectsShowcase.items.<id>.
+const PROJECT_DATA = siteConfig.projects;
 
 export function ArgentLoopInfiniteSlider() {
+  const t = useTranslations("projectsShowcase");
   const containerRef = React.useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
@@ -97,7 +52,7 @@ export function ArgentLoopInfiniteSlider() {
   const imageY = useTransform(smoothProgress, [0, 1], ["-12%", "12%"]);
 
   return (
-    <div ref={containerRef} className="relative h-[500vh]">
+    <div ref={containerRef} id="projects" className="relative h-[500vh]">
       <style>{`
         .argent-slider-wrapper {
             position: sticky;
@@ -322,19 +277,23 @@ export function ArgentLoopInfiniteSlider() {
                             </h4>
                           </div>
                           <div className="minimap-item-info-row">
-                            <p className="text-neutral-600 font-medium">{data.category}</p>
+                            <p className="text-neutral-600 font-medium">
+                              {t(`items.${data.id}.category`)} · {t("inCollaboration", { partner: data.partner.name })}
+                            </p>
                             <p className="font-medium tabular-nums text-neutral-600">{data.year}</p>
                           </div>
                           <div className="minimap-item-info-row">
                             <p className="lowercase opacity-80 font-medium leading-relaxed max-w-[35%] text-[10px]">
-                              {data.description}
+                              {t(`items.${data.id}.description`)}
                             </p>
-                            <Link 
-                                href={`/projects/${data.slug}`} 
+                            <a
+                                href={data.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="pointer-events-auto font-medium text-[10px] opacity-60 hover:opacity-100 hover:text-black transition-all duration-300 text-right group/link"
                             >
-                              <span className="border-b border-black/10 group-hover/link:border-black pb-1">View More</span>
-                            </Link>
+                              <span className="border-b border-black/10 group-hover/link:border-black pb-1">{t("viewMore")}</span>
+                            </a>
                           </div>
                         </div>
                       );
@@ -353,23 +312,12 @@ export function ArgentLoopInfiniteSlider() {
               >
                 <div className="flex items-center gap-4 pointer-events-auto">
                   <MagneticEffect>
-                    <a 
-                      href="https://github.com/Arfazrll" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="custom-btn-github hover:scale-110 active:scale-95 transition-transform shadow-xl block"
-                      title="GitHub Profile"
-                    >
-                      <Github className="w-6 h-6" />
-                    </a>
-                  </MagneticEffect>
-                  
-                  <MagneticEffect>
                     <div className="group-projects flex items-center gap-2">
-                      <Link href="/projects" className="custom-btn group-hover:scale-105 active:scale-95 group-hover:shadow-[0_0_30px_rgba(193,228,74,0.3)]">
-                        View More
+                      <Link href="/contact" className="custom-btn group-hover:scale-105 active:scale-95 group-hover:shadow-[0_0_30px_rgba(193,228,74,0.3)]">
+                        <Mail className="w-4 h-4" />
+                        {t("cta")}
                       </Link>
-                      <Link href="/projects" className="custom-btn-arrow group-hover:scale-110 active:scale-95 transition-transform shadow-xl">
+                      <Link href="/contact" aria-label={t("cta")} className="custom-btn-arrow group-hover:scale-110 active:scale-95 transition-transform shadow-xl">
                         <ArrowUpRight className="w-6 h-6 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </Link>
                     </div>
@@ -384,7 +332,7 @@ export function ArgentLoopInfiniteSlider() {
           style={{ opacity: useTransform(smoothProgress, [0, 0.05, projectArea, projectArea + 0.05], [0, 1, 1, 0]) }}
           className="slide-overlay"
         >
-           <span className="text-foreground/40 font-mono text-[10px] tracking-[0.5em] uppercase">Page</span>
+           <span className="text-foreground/40 font-mono text-[10px] tracking-[0.5em] uppercase">{t("page")}</span>
            <div className="slide-line bg-foreground/10">
               <motion.div 
                 className="slide-progress bg-foreground" 

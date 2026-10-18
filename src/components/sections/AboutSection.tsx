@@ -18,6 +18,7 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 import { useCountUp } from "@/hooks/useCountUp";
 import { SocialCorner } from "@/components/layout/SocialCorner";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 
 import Testimonial1 from "@/components/ui/testimonial-1";
 import { IdentitySequence } from "./IdentitySequence";
@@ -31,66 +32,18 @@ import KaggleShowcase from "@/components/ui/kaggle-showcase";
 import { WakaTimeShowcase } from "@/components/ui/wakatime-showcase";
 import { ShowcaseStack } from "@/components/ui/showcase-stack";
 
-const showcaseMembers = [
-    // 1. Cyber Physical Systems Laboratory
-    ...portfolioData.experiences.filter(exp => exp.id === 'prof-7').map(exp => ({
-        id: exp.id,
-        name: "Cyber Physical Systems Laboratory",
-        role: exp.position.replace(' (Contract-Based)', ''),
-        description: exp.description,
-        period: "August 2025 - Present",
-        image: "/journey/researchassistant2.webp",
-        social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
-    })),
-    // 2. HUMIC Engineering
-    ...portfolioData.experiences.filter(exp => exp.id === 'prof-3').map(exp => ({
-        id: exp.id,
-        name: "HUMIC Engineering",
-        role: exp.position,
-        description: exp.description,
-        period: "September 2025 - December 2025",
-        image: "/journey/aideveloperintern1.webp",
-        social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
-    })),
-    // 3. Informatics Laboratory, Telkom University
-    ...portfolioData.experiences.filter(exp => exp.id === 'prof-6').map(exp => ({
-        id: exp.id,
-        name: exp.company,
-        role: exp.position.replace(' (Contract-Based)', ''),
-        description: exp.description,
-        period: "September 2025 - January 2026",
-        image: "/journey/computernetworkpracticumassistant2.webp",
-        social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
-    })),
-    // 4. Digistar Club by Telkom Indonesia
-    ...portfolioData.experiences.filter(exp => exp.id === 'lead-2').map(exp => ({
-        id: exp.id,
-        name: exp.company,
-        role: exp.position,
-        description: exp.description,
-        period: "October 2025 - December 2025",
-        image: "/journey/chiefcommittee1.webp",
-        social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
-    })),
-    // 5. Food and Agriculture Office of Bandung City
-    ...portfolioData.experiences.filter(exp => exp.id === 'prof-8').map(exp => ({
-        id: exp.id,
-        name: "Food and Agriculture Office of Bandung City",
-        role: exp.position,
-        description: exp.description,
-        period: "July - September 2025",
-        image: "/journey/dataentryassistant1.webp",
-        social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
-    })),
-    // 6. View more
-    {
-        id: 'view-more',
-        name: 'View more',
-        role: 'Explore all experiences',
-        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop',
-        social: { website: '/experience' }
-    }
-];
+// Professional Journey entries — values in siteConfig.journey, texts in messages under journey.items.<id>
+const useJourneyEntries = () => {
+    const t = useTranslations('journey');
+    return siteConfig.journey.map((entry) => ({
+        id: entry.id,
+        name: t(`items.${entry.id}.company`),
+        role: t(`items.${entry.id}.role`),
+        description: t(`items.${entry.id}.description`),
+        period: entry.period,
+        website: entry.url,
+    }));
+};
 
 const GALLERY_IMAGES = [
     "/gallery/Foto Utama.webp",
@@ -255,7 +208,7 @@ const AboutLeadIn = () => {
                         {/* Right columns */}
                         <div className="md:col-span-7 flex flex-col sm:flex-row gap-8 text-[13px]">
                             <div className="flex-1 space-y-3">
-                                <span className="text-zinc-800 dark:text-zinc-200 font-bold uppercase tracking-widest block border-b border-zinc-100 dark:border-zinc-900 pb-3">Scope & Platform</span>
+                                <span className="text-zinc-800 dark:text-zinc-200 font-bold uppercase tracking-widest block border-b border-zinc-100 dark:border-zinc-900 pb-3">{t('leadIn.scopeLabel')}</span>
                                 <p className="text-zinc-500 leading-relaxed">
                                     {t('leadIn.scope')}
                                 </p>
@@ -264,7 +217,7 @@ const AboutLeadIn = () => {
                                 </p>
                             </div>
                             <div className="flex-1 space-y-3 flex flex-col">
-                                <span className="text-zinc-800 dark:text-zinc-200 font-bold uppercase tracking-widest block border-b border-zinc-100 dark:border-zinc-900 pb-3">Integration</span>
+                                <span className="text-zinc-800 dark:text-zinc-200 font-bold uppercase tracking-widest block border-b border-zinc-100 dark:border-zinc-900 pb-3">{t('leadIn.integrationLabel')}</span>
                                 <p className="text-zinc-500 leading-relaxed">
                                     {t('leadIn.integration')}
                                 </p>
@@ -581,7 +534,8 @@ const ScrollHijackSection = () => {
 };
 
 export default function AboutSection() {
-    console.log('SHOWCASE MEMBERS:', showcaseMembers.map(m => m.id));
+    const journeyEntries = useJourneyEntries();
+    const tJourney = useTranslations('journey');
     const containerRef = useRef<HTMLElement>(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -631,78 +585,60 @@ export default function AboutSection() {
                         >
                             <div className="mb-6 md:mb-10 text-center space-y-4">
                             </div>
-                            <div className="w-full pb-0">
-                                <HorizontalTimeline data={showcaseMembers.map((member) => ({
-                                    title: member.id === 'view-more' ? 'Explore all experiences' : (member.role || member.name),
-                                    isEnd: member.id === 'view-more',
-                                    period: 'period' in member ? member.period : undefined,
-                                    content: member.id === 'view-more' ? (
-                                        <Link
-                                            href={member.social?.website || '/experience'}
-                                            className="relative flex items-center h-[140px] w-[250px] z-30"
-                                        >
-                                            <div className="flex items-center gap-4">
-                                                <div className="p-4 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm flex items-center justify-center transition-all duration-500 group-hover:bg-primary group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]">
-                                                    <ArrowUpRight className="w-8 h-8 text-neutral-600 dark:text-neutral-400 transition-all duration-500 group-hover:text-primary-foreground group-hover:rotate-45 group-hover:scale-110" />
-                                                </div>
-                                                <span className="text-lg md:text-xl font-bold text-neutral-900 dark:text-white opacity-0 -translate-x-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap drop-shadow-sm">
-                                                    View more
-                                                </span>
-                                            </div>
-                                        </Link>
-                                    ) : (
+                            <div id="journey" className="w-full pb-0 scroll-mt-24">
+                                <HorizontalTimeline data={journeyEntries.map((member) => ({
+                                    title: member.role,
+                                    period: member.period,
+                                    content: (
                                         <div className="flex flex-col gap-4 w-[320px] md:w-[400px] border border-neutral-200 dark:border-neutral-800 p-6 rounded-2xl bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md shadow-xl mt-4">
                                             <div className="flex flex-col gap-2">
-                                                <div className="flex flex-row items-center justify-between">
-                                                    <h4 className="text-lg font-bold text-neutral-900 dark:text-white leading-tight">
-                                                        {member.name}
-                                                    </h4>
-                                                </div>
+                                                <h4 className="text-lg font-bold text-neutral-900 dark:text-white leading-tight">
+                                                    {member.name}
+                                                </h4>
                                             </div>
 
-                                            {'description' in member && member.description && (
-                                                <p className="text-sm font-normal text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1 line-clamp-3" title={member.description}>
-                                                    {member.description}
-                                                </p>
+                                            <p className="text-sm font-normal text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1 line-clamp-3" title={member.description}>
+                                                {member.description}
+                                            </p>
+
+                                            {member.website && (
+                                                <Link
+                                                    href={member.website}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="self-start inline-flex items-center gap-1.5 px-5 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-black text-xs font-bold rounded-full hover:scale-105 transition-transform"
+                                                >
+                                                    {tJourney('viewDetails')}
+                                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                                </Link>
                                             )}
-
-                                            <div className="w-full mt-4 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden relative group/card h-32">
-                                                <img
-                                                    src={member.image}
-                                                    alt={member.name}
-                                                    className="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition-opacity duration-500 group-hover/card:scale-105"
-                                                />
-                                                {member.social?.website && (
-                                                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-                                                        <Link href={member.social.website} target="_blank" className="px-5 py-2.5 bg-white text-black text-xs font-bold rounded-full hover:scale-105 transition-transform">
-                                                            View Details
-                                                        </Link>
-                                                    </div>
-                                                )}
-                                            </div>
                                         </div>
                                     )
                                 }))} />
                             </div>
                         </motion.div>
 
-                        {/* Certificate Showcase Section */}
-                        <div className="w-full mt-8 md:mt-12">
-                            <CertificateShowcase />
-                        </div>
+                        {/* Certificate Showcase Section — toggle via siteConfig.sections.certifications */}
+                        {siteConfig.sections.certifications && (
+                            <div className="w-full mt-8 md:mt-12">
+                                <CertificateShowcase />
+                            </div>
+                        )}
 
-                        {/* Stacking Card Showcases */}
-                        <ShowcaseStack>
-                            <div className="w-full">
-                                <GitHubShowcase />
-                            </div>
-                            <div className="w-full">
-                                <KaggleShowcase />
-                            </div>
-                            <div className="w-full">
-                                <WakaTimeShowcase />
-                            </div>
-                        </ShowcaseStack>
+                        {/* GitHub / Kaggle / WakaTime showcases — toggle via siteConfig.sections.devStats */}
+                        {siteConfig.sections.devStats && (
+                            <ShowcaseStack>
+                                <div className="w-full">
+                                    <GitHubShowcase />
+                                </div>
+                                <div className="w-full">
+                                    <KaggleShowcase />
+                                </div>
+                                <div className="w-full">
+                                    <WakaTimeShowcase />
+                                </div>
+                            </ShowcaseStack>
+                        )}
                     </div>
                     <AuditFunnel />
                 </div>

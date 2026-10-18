@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Playfair_Display, Alex_Brush } from 'next/font/google';
-import { getMessages, getLocale } from 'next-intl/server';
+import { getMessages, getLocale, getTranslations } from 'next-intl/server';
+import { siteConfig } from '@/config/site';
 import { ThemeProvider, I18nProvider, SmoothScrollProvider } from '@/providers';
 
 import '@/styles/globals.css';
@@ -30,48 +31,50 @@ const signature = Alex_Brush({
     display: 'swap',
 });
 
-export const metadata: Metadata = {
-    title: {
-        default: 'Arfazrll | AI & Software Engineer',
-        template: '%s | Portfolio',
-    },
-    description: 'A passionate developer building digital experiences that inspire. Explore my projects, skills, and professional journey.',
-    keywords: ['developer', 'portfolio', 'web development', 'full stack', 'react', 'nextjs'],
-    authors: [{ name: 'Your Name' }],
-    creator: 'Your Name',
-    metadataBase: new URL('https://your-domain.com'),
-    openGraph: {
-        type: 'website',
-        locale: 'en_US',
-        url: 'https://your-domain.com',
-        title: 'Arfazrll | AI & Software Engineer',
-        description: 'A passionate developer building digital experiences that inspire.',
-        siteName: 'Portfolio',
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Arfazrll | AI & Software Engineer',
-        description: 'A passionate developer building digital experiences that inspire.',
-        creator: '@yourusername',
-    },
-    robots: {
-        index: true,
-        follow: true,
-        googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('metadata');
+    const title = t('title');
+    const description = t('description');
+
+    return {
+        title: {
+            default: title,
+            template: `%s | ${siteConfig.name}`,
+        },
+        description,
+        keywords: ['Matej Jošťák', 'full stack developer', 'software', 'mobilní aplikace', 'webové aplikace', 'webové stránky', 'rezervační systémy', 'Next.js', 'React'],
+        authors: [{ name: siteConfig.name }],
+        creator: siteConfig.name,
+        metadataBase: new URL(siteConfig.url),
+        openGraph: {
+            type: 'website',
+            locale: t('ogLocale'),
+            url: siteConfig.url,
+            title,
+            description,
+            siteName: siteConfig.name,
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+        },
+        robots: {
             index: true,
             follow: true,
-            'max-video-preview': -1,
-            'max-image-preview': 'large',
-            'max-snippet': -1,
+            googleBot: {
+                index: true,
+                follow: true,
+                'max-video-preview': -1,
+                'max-image-preview': 'large',
+                'max-snippet': -1,
+            },
         },
-    },
-    icons: {
-        icon: [
-            { url: '/Arfazrll_light.svg', media: '(prefers-color-scheme: light)' },
-            { url: '/Arfazrll_dark.svg', media: '(prefers-color-scheme: dark)' },
-        ],
-    },
-};
+        icons: {
+            icon: '/favicon.svg',
+        },
+    };
+}
 
 export const viewport: Viewport = {
     themeColor: [
@@ -108,7 +111,7 @@ export default async function RootLayout({
                                         {children}
                                     </ConditionalNavigation>
                                 </ArcPreloaderWrapper>
-                                <ChatBot headless />
+                                {siteConfig.sections.chatbot && <ChatBot headless />}
                             </ThemeAwareClickSpark>
                         </SmoothScrollProvider>
                     </I18nProvider>

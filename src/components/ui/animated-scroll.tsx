@@ -6,53 +6,38 @@ import { cn } from "@/lib/utils";
 import { HoverScrambleText } from '@/components/ui/hover-scramble-text';
 import { ChevronDown } from 'lucide-react';
 import Loader from './Loader';
+import { useTranslations } from 'next-intl';
+import { siteConfig } from '@/config/site';
 
-const pages = [
-    {
-        leftBgImage: null,
-        rightBgImage: null,
-        leftComponent: <Loader type="ai" />,
-        leftContent: null,
-        rightContent: {
-            heading: 'Intelligence Systems',
-            description: 'Specializing in architecting autonomous systems and intelligence-driven platforms. From fine-tuning LLMs and engineering RAG architectures to developing deep learning models for Computer Vision and NLP.',
-            skills: ["LLM Fine-tuning", "RAG Systems", "Deep Learning", "Computer Vision", "MLOps", "Data Analytics"],
-            hoverColor: "bg-red-600/10"
+// Three feature slides + one bridge slide. Texts live in messages under `features`.
+const FEATURE_LAYOUT = [
+    { visual: <Loader type="web" />, visualSide: 'left', hoverColor: "bg-red-600/10" },
+    { visual: <Loader type="mobile" />, visualSide: 'right', hoverColor: "bg-blue-600/10" },
+    { visual: <Loader type="booking" />, visualSide: 'left', hoverColor: "bg-purple-600/10" },
+] as const;
+const PAGE_COUNT = FEATURE_LAYOUT.length + 1;
+
+function useFeaturePages() {
+    const t = useTranslations('features');
+    const items = t.raw('items') as { heading: string; description: string; skills: string[] }[];
+
+    return [
+        ...FEATURE_LAYOUT.map((layout, i) => {
+            const content = { ...items[i], hoverColor: layout.hoverColor };
+            return layout.visualSide === 'left'
+                ? { leftBgImage: null, rightBgImage: null, leftComponent: layout.visual, leftContent: null, rightContent: content }
+                : { leftBgImage: null, rightBgImage: null, leftComponent: null, rightComponent: layout.visual, leftContent: content, rightContent: null };
+        }),
+        {
+            isBridge: true,
+            heading: t('bridgeHeading'),
+            subheading: t('bridgeSub'),
         },
-    },
-    {
-        leftBgImage: null,
-        rightBgImage: null,
-        leftComponent: null,
-        rightComponent: <Loader type="software" />,
-        leftContent: {
-            heading: 'Scalable Systems',
-            description: 'Building the foundation for resilient digital ecosystems. I engineer full-stack solutions with a focus on system architecture, modular design, and high-performance backends using Go, Next.js, and Python.',
-            skills: ["System Architecture", "Full-Stack Dev", "Docker & K8s", "API Design", "DevOps", "Software Design"],
-            hoverColor: "bg-blue-600/10"
-        },
-        rightContent: null,
-    },
-    {
-        leftBgImage: null,
-        rightBgImage: null,
-        leftComponent: <Loader type="softskill" />,
-        leftContent: null,
-        rightContent: {
-            heading: 'Strategic Innovation',
-            description: 'Translating complex technical requirements into impactful business solutions through systemic thinking, strategic leadership, and clear communication within cross-functional teams.',
-            skills: ["Systemic Thinking", "Leadership", "Problem Solving", "Teamwork", "Communication", "Research"],
-            hoverColor: "bg-purple-600/10"
-        },
-    },
-    {
-        isBridge: true,
-        heading: 'Discover my latest work and creative solutions that bring ideas to life',
-        subheading: 'SCROLL TO EXPLORE',
-    }
-];
+    ];
+}
 
 export default function ScrollAdventure() {
+    const pages = useFeaturePages();
     const [currentPage, setCurrentPage] = useState(1);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -125,7 +110,7 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
     const leftHasVisual = !!page.leftBgImage || !!page.leftComponent;
     const rightHasVisual = !!page.rightBgImage || !!page.rightComponent;
 
-    const totalPages = pages.length;
+    const totalPages = PAGE_COUNT;
     const step = 1 / totalPages;
     const base = index * step;
 
@@ -220,7 +205,7 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
 }
 
 function BridgeSlide({ page, isActive, scrollProgress, index }: { page: any, isActive: boolean, scrollProgress: any, index: number }) {
-    const step = 1 / pages.length;
+    const step = 1 / PAGE_COUNT;
     const base = index * step;
 
     // Adjusted exit to be ZERO-GAP: text stays visible until the very end of the scroll
@@ -237,8 +222,9 @@ function BridgeSlide({ page, isActive, scrollProgress, index }: { page: any, isA
         >
             <motion.div style={{ y }} className="space-y-16 max-w-[1200px] w-full px-[5%]">
                 <h2 className="text-4xl md:text-5xl lg:text-7xl font-medium tracking-tight text-foreground dark:text-white leading-[1.1] font-sans">
-                    <HoverScrambleText text={"Discover my latest work and creative solutions \nthat bring ideas to life"} />
+                    <HoverScrambleText text={page.heading} />
                 </h2>
+                <CollaboratorsLine />
                 <div className="flex flex-col items-center gap-6 opacity-30 pt-10">
                     <span className="text-[11px] font-mono font-bold tracking-[0.5em] uppercase text-foreground dark:text-white">
                         {page.subheading}
@@ -252,6 +238,32 @@ function BridgeSlide({ page, isActive, scrollProgress, index }: { page: any, isA
                 </div>
             </motion.div>
         </motion.div>
+    );
+}
+
+function CollaboratorsLine() {
+    const t = useTranslations('features');
+    return (
+        <p className="text-base md:text-xl text-muted-foreground font-medium">
+            {t('collabIntro')}{' '}
+            {siteConfig.collaborators.map((c, i) => (
+                <React.Fragment key={c.name}>
+                    {i > 0 && (i === siteConfig.collaborators.length - 1 ? ' & ' : ', ')}
+                    {c.url ? (
+                        <a
+                            href={c.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-bold text-foreground underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground transition-colors"
+                        >
+                            {c.name}
+                        </a>
+                    ) : (
+                        <span className="font-bold text-foreground">{c.name}</span>
+                    )}
+                </React.Fragment>
+            ))}
+        </p>
     );
 }
 
@@ -300,12 +312,13 @@ function BlendedVisual({ src, component, side }: { src?: string, component?: Rea
 }
 
 function EditorialContent({ content, index }: { content: any, index: number }) {
+    const t = useTranslations('features');
     return (
         <div className="flex flex-col items-start text-left space-y-12 max-w-2xl w-full relative z-10">
             <div className="space-y-6">
                 <div className="flex items-center gap-6">
                     <span className="text-[11px] font-mono font-black tracking-[0.5em] text-primary uppercase opacity-60">
-                        FEATURE — 0{index + 1}
+                        {t('label')} — 0{index + 1}
                     </span>
                     <div className="h-[1px] w-12 bg-primary/20" />
                 </div>

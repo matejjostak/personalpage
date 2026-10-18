@@ -2,59 +2,28 @@ import { PortfolioData } from '@/types';
 
 export const portfolioData: PortfolioData = {
     personal: {
-        name: 'Syahril Arfian Almazril',
-        title: 'AI Engineer',
-        subtitle: 'AI Engineer • Software Engineer | Bridging Technical Innovation with Strategic Execution',
-        bio: 'An Information Technology student at Telkom University with a distinctive profile that fuses deep technical expertise in Artificial Intelligence with proven strategic leadership. Through hands-on experience as an AI Researcher at the Cyber Physical System Laboratory, I develop complex technical solutions from architecting IoT systems and designing software blueprints to engineering advanced Machine Learning models. Currently exploring AI Agents and Blockchain/Web3 technologies. Driven to leverage this integrated skill set to build initiatives that bridge technical innovation with effective execution.',
-        avatar: '/about/arfazrll.webp',
-        location: 'DKI Jakarta, Indonesia',
-        email: 'azril4974@gmail.com',
-        phone: '+6281511463282',
+        name: 'Matej Jošťák',
+        title: 'Full Stack Developer',
+        subtitle: 'Full Stack Developer • Software • Mobile & Web Apps • Booking Systems',
+        bio: 'Full stack developer building custom software, mobile and web applications, websites and booking systems. Backend Developer at CZM ČVUT FEL and full stack developer in collaboration with PNH Media and PNH LIMITLESS.',
+        // TODO: nahraď vlastnou fotkou (public/about/matej.jpg)
+        avatar: '/about/matej.jpg',
+        location: 'Praha, Česká republika',
+        // TODO: doplniť kontaktný e-mail a telefón (prázdne = nezobrazí sa)
+        email: '',
+        phone: '',
         resumeUrl: '/resume',
-        website: 'https://personal-iqyuflz4z-arfazrlls-projects.vercel.app',
+        website: '',
         languages: [
-            { name: 'Indonesian', level: 'Native' },
-            { name: 'English', level: 'Limited Working' },
-            { name: 'French', level: 'Elementary' },
+            { name: 'Slovak', level: 'Native' },
+            { name: 'Czech', level: 'Fluent' },
+            { name: 'English', level: 'Professional' },
         ],
-        socialLinks: [
-            {
-                platform: 'GitHub',
-                url: 'https://github.com/Arfazrll',
-                icon: 'github',
-                username: 'Arfazrll',
-            },
-            {
-                platform: 'LinkedIn',
-                url: 'https://linkedin.com/in/syahril-arfian-almazril',
-                icon: 'linkedin',
-                username: 'Syahril Arfian Almazril',
-            },
-            {
-                platform: 'Instagram',
-                url: 'https://instagram.com/arfazrll',
-                icon: 'instagram',
-                username: 'arfazrll09_',
-            },
-            {
-                platform: 'Twitter',
-                url: 'https://twitter.com/arfazrll',
-                icon: 'twitter',
-                username: 'arfazrll',
-            },
-            {
-                platform: 'Discord',
-                url: 'https://discord.com/users/arfazrll',
-                icon: 'discord',
-                username: 'arfazrll',
-            },
-            {
-                platform: 'Spotify',
-                url: 'https://open.spotify.com/user/arfazrll',
-                icon: 'spotify',
-                username: 'Azrll',
-            },
-        ],
+        // TODO: doplniť vlastné profily, napr.
+        // { platform: 'GitHub', url: 'https://github.com/...', icon: 'github', username: '...' },
+        // { platform: 'LinkedIn', url: 'https://linkedin.com/in/...', icon: 'linkedin', username: '...' },
+        // { platform: 'Instagram', url: 'https://instagram.com/...', icon: 'instagram', username: '...' },
+        socialLinks: [],
     },
     projects: [
         {

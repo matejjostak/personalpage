@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useLenis } from 'lenis/react';
 
 export type PreloadPhase = "intro" | "text" | "reveal" | "done";
@@ -47,6 +48,7 @@ export function ArcRevealHero({
   children,
 }: ArcRevealHeroProps) {
   const pathname = usePathname();
+  const tNav = useTranslations("navigation");
   const lenis = useLenis();
 
   const [phase, setPhase] = React.useState<PreloadPhase>("intro");
@@ -92,7 +94,8 @@ export function ArcRevealHero({
 
   // Generate title from pathname if greetings is not provided
   const title = React.useMemo(() => {
-      if (pathname === '/') return 'Home';
+      if (pathname === '/') return tNav('home');
+      if (pathname === '/contact') return tNav('contact');
       const parts = pathname.split('/').filter(Boolean);
       
       if ((parts[0] === 'projects' || parts[0] === 'blog') && parts.length > 1) {
@@ -107,7 +110,7 @@ export function ArcRevealHero({
           return parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
       }
       return 'Loading';
-  }, [pathname]);
+  }, [pathname, tNav]);
 
   const activeGreetings = greetings || [{ text: title }];
 

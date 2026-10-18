@@ -16,6 +16,7 @@ import { portfolioData } from '@/data/portfolio';
 import { cn } from "@/lib/utils";
 import { SocialCorner } from '@/components/layout/SocialCorner';
 import { DeferredMount } from '@/components/ui/DeferredMount';
+import { siteConfig } from '@/config/site';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -40,14 +41,18 @@ import { usePreloadState } from "@/components/ui/arc-preloader-hero";
 // ─── Helpers (Keeping Original Design) ───────────────────────────────────────
 
 const MetricCTAHijack = () => {
+    const { journal, latestStories } = siteConfig.sections;
     return (
         <>
-            <StatsSection showOnly="top" />
+            {/* Journal & Insights — toggle via siteConfig.sections.journal */}
+            {journal && <StatsSection showOnly="top" />}
             <section className="relative">
-                {/* Layer 1: The Blog/Book Slider (Sticky) */}
-                <div className="sticky top-0 z-0 overflow-hidden">
-                    <StatsSection showOnly="bottom" />
-                </div>
+                {/* Layer 1: Latest Stories / Blog Book Slider (Sticky) — toggle via siteConfig.sections.latestStories */}
+                {latestStories && (
+                    <div className="sticky top-0 z-0 overflow-hidden">
+                        <StatsSection showOnly="bottom" />
+                    </div>
+                )}
 
                 {/* Layer 2: The CTA Section (Slides Over) */}
                 <div className="relative z-20 bg-background dark:bg-black">
