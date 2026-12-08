@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAppPathname } from '@/i18n/use-app-pathname';
 import { useLocale, useTranslations } from 'next-intl';
 import { Menu, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -13,17 +13,18 @@ import CardNav from '@/components/ui/CardNav';
 import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler';
 import { usePreloadState } from '@/components/ui/arc-preloader-hero';
 import { siteConfig } from '@/config/site';
-import { locales, LOCALE_COOKIE, type Locale } from '@/i18n/settings';
+import { locales, localizePath, LOCALE_COOKIE, type Locale } from '@/i18n/settings';
 
 // Short labels shown in the switcher (Czech is conventionally shown as "CZ")
 const LOCALE_LABELS: Record<Locale, string> = { cs: 'CZ', sk: 'SK', en: 'EN' };
 
 function useChangeLocale() {
-    const router = useRouter();
+    const pathname = useAppPathname();
     return useCallback((locale: Locale) => {
         document.cookie = `${LOCALE_COOKIE}=${locale};path=/;max-age=31536000;samesite=lax`;
-        router.refresh();
-    }, [router]);
+        // Every language has its own URL (/, /sk, /en) — go to this page's URL in that language.
+        window.location.assign(localizePath(pathname, locale) + window.location.search + window.location.hash);
+    }, [pathname]);
 }
 
 function LanguageSwitcher({ className }: { className?: string }) {
@@ -111,7 +112,7 @@ export function Navbar() {
     const t = useTranslations('navigation');
     const navItems = useNavItems();
     const { theme, setTheme, resolvedTheme } = useTheme();
-    const pathname = usePathname();
+    const pathname = useAppPathname();
     const { scrollY } = useScroll();
 
     const [isVisible, setIsVisible] = useState(true);

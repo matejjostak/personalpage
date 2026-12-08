@@ -1,63 +1,87 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { personal } from '@/data/personal';
+
+// Contact form → e-mail.
+//
+// Messages are delivered to CONTACT_TO (default: the address in src/data/personal.ts)
+// through the SMTP account of that mailbox. Required secrets (see .env.example):
+//   SMTP_HOST, SMTP_USER, SMTP_PASS   (+ optional SMTP_PORT, CONTACT_TO)
+// Without them the route answers 503 and the form falls back to the visitor's own
+// e-mail app (mailto:), so a message can always be sent.
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function escapeHtml(str: string) {
-    if (!str) return '';
     return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
+// Header values must stay on one line.
+const oneLine = (value: unknown, max: number) => String(value ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+
 export async function POST(req: Request) {
+    let body: Record<string, unknown>;
     try {
-        const { name, email, subject, message } = await req.json();
+        body = await req.json();
+    } catch {
+        return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    }
 
-        // Basic validation
-        if (!name || !email || !message) {
-            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
-        }
+    const name = oneLine(body.name, 120);
+    const email = oneLine(body.email, 200);
+    const subject = oneLine(body.subject, 200) || 'Bez předmětu';
+    const message = String(body.message ?? '').trim().slice(0, 5000);
 
+    if (!name || !message || !EMAIL_RE.test(email)) {
+        return NextResponse.json({ error: 'Missing or invalid fields' }, { status: 400 });
+    }
+
+    const host = process.env.SMTP_HOST;
+    const user = process.env.SMTP_USER;
+    const pass = process.env.SMTP_PASS;
+    const to = process.env.CONTACT_TO || personal.email;
+
+    if (!host || !user || !pass || !to) {
+        console.error('Contact form: SMTP is not configured (SMTP_HOST / SMTP_USER / SMTP_PASS).');
+        return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+    }
+
+    const port = Number(process.env.SMTP_PORT || 465);
+
+    try {
         const transporter = nodemailer.createTransport({
-            host: 'smtp.gmail.com',
-            port: 465,
-            secure: true,
-            auth: {
-                user: process.env.EMAIL_USER || '',
-                pass: process.env.EMAIL_APP_PASSWORD || ''
-            },
+            host,
+            port,
+            secure: port === 465,
+            auth: { user, pass },
         });
 
-        const safeName = escapeHtml(name);
-        const safeEmail = escapeHtml(email);
-        const safeSubject = escapeHtml(subject || 'No Subject');
-        const safeMessage = escapeHtml(message).replace(/\n/g, '<br />');
-
-        // Email options
-        const mailOptions = {
-            from: process.env.EMAIL_USER || '',
-            to: process.env.EMAIL_USER || '', // Where you want to receive the messages
-            subject: `New Message: ${safeSubject}`,
+        await transporter.sendMail({
+            from: `"${name.replace(/"/g, '')} (web)" <${user}>`,
+            to,
+            replyTo: `"${name.replace(/"/g, '')}" <${email}>`, // "Reply" goes straight to the visitor
+            subject: `Nová zpráva z webu: ${subject}`,
+            text: `Jméno: ${name}\nE-mail: ${email}\n\n${message}`,
             html: `
                 <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 8px;">
-                    <h3 style="color: #333;">You have a new message from your website!</h3>
-                    <p><strong>Name: </strong> ${safeName}</p>
-                    <p><strong>Email: </strong> ${safeEmail}</p>
+                    <h3 style="color: #333;">Nová zpráva z kontaktního formuláře</h3>
+                    <p><strong>Jméno: </strong> ${escapeHtml(name)}</p>
+                    <p><strong>E-mail: </strong> ${escapeHtml(email)}</p>
+                    <p><strong>Předmět: </strong> ${escapeHtml(subject)}</p>
                     <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;" />
-                    <p><strong>Message:</strong></p>
-                    <p style="white-space: pre-wrap; color: #555;">${safeMessage}</p>
+                    <p style="white-space: pre-wrap; color: #555;">${escapeHtml(message)}</p>
                 </div>
             `,
-        };
+        });
 
-        // Send the email
-        await transporter.sendMail(mailOptions);
-
-        return NextResponse.json({ message: 'Email sent successfully!' }, { status: 200 });
+        return NextResponse.json({ message: 'sent' }, { status: 200 });
     } catch (error) {
-        console.error('Error sending email:', error);
-        return NextResponse.json({ error: 'Failed to send email. Ensure Gmail App Password is set.' }, { status: 500 });
+        console.error('Contact form: sending failed', error);
+        return NextResponse.json({ error: 'send_failed' }, { status: 502 });
     }
 }

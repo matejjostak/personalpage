@@ -3,10 +3,11 @@ import gsap from 'gsap';
 import {
   Zap, Globe, Code, Layout, Server, Database, Search,
   Smartphone, Tablet, Bell, Layers, Rocket, WifiOff,
-  CalendarCheck, Clock, CreditCard, Users, BarChart3
+  CalendarCheck, Clock, CreditCard, Users, BarChart3,
+  Bot, Brain, Sparkles, Workflow, MessageSquare, Plug
 } from 'lucide-react';
 
-type LoaderType = 'web' | 'mobile' | 'booking' | 'default';
+type LoaderType = 'web' | 'mobile' | 'booking' | 'ai' | 'default';
 
 interface LoaderProps {
   type?: LoaderType;
@@ -36,6 +37,14 @@ const config = {
     { icon: Bell, label: "NOTIFY", color: "#ef4444" },
     { icon: Users, label: "CLIENTS", color: "#a855f7" },
     { icon: BarChart3, label: "ADMIN", color: "#f97316" }
+  ],
+  ai: [
+    { icon: Bot, label: "AGENT", color: "#22c55e" },
+    { icon: Brain, label: "LLM", color: "#a855f7" },
+    { icon: MessageSquare, label: "CHAT", color: "#3b82f6" },
+    { icon: Workflow, label: "AUTO", color: "#f97316" },
+    { icon: Plug, label: "API", color: "#eab308" },
+    { icon: Sparkles, label: "RAG", color: "#ef4444" }
   ],
   default: [
     { icon: Zap, label: "Start", color: "#00d2ff" },
@@ -87,7 +96,19 @@ const Loader = ({ type = 'default' }: LoaderProps) => {
       repeat: -1
     });
 
+    // Only animate while the cube is actually on screen.
+    const tweens = [stageTween, cubeTween, shadowTween];
+    const target = stageRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (target && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        tweens.forEach(t => (entry.isIntersecting ? t.resume() : t.pause()));
+      }, { rootMargin: '200px' });
+      observer.observe(target);
+    }
+
     return () => {
+      observer?.disconnect();
       stageTween.kill();
       cubeTween.kill();
       shadowTween.kill();

@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { useTranslations } from 'next-intl';
 import { Send, CheckCircle, AlertCircle, Loader2, Disc, Music, ArrowUpRight, Sparkles, HelpCircle, MessageSquare, ExternalLink, Github, Linkedin, Twitter, Instagram, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { portfolioData } from '@/data/portfolio';
+import { personal } from '@/data/personal';
 import dynamic from 'next/dynamic';
 
 const Lanyard = dynamic<{ position?: [number, number, number], gravity?: [number, number, number], isLowPowerMode?: boolean }>(() => import('@/components/three/Lanyard').then(mod => mod.Lanyard), {
@@ -145,14 +145,23 @@ function ContactForm() {
                 setStatus('success');
                 setFormData({ name: '', email: '', subject: '', message: '' });
             } else {
-                setStatus('error');
+                openMailFallback();
             }
         } catch (error) {
             console.error('Error submitting form:', error);
-            setStatus('error');
+            openMailFallback();
         } finally {
             setTimeout(() => setStatus('idle'), 3000);
         }
+    };
+
+    // If the server cannot deliver the message, hand it to the visitor's own e-mail app
+    // (pre-filled), so the enquiry is never lost.
+    const openMailFallback = () => {
+        setStatus('error');
+        if (!personal.email) return;
+        const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+        window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -169,6 +178,14 @@ function ContactForm() {
                 <p className="text-lg text-muted-foreground mt-4 font-light max-w-md">
                     {t('hero.subtitle')}
                 </p>
+                {personal.email && (
+                    <a
+                        href={`mailto:${personal.email}`}
+                        className="inline-block mt-4 text-lg font-medium text-foreground underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground transition-colors"
+                    >
+                        {personal.email}
+                    </a>
+                )}
             </div>
 
             <form onSubmit={handleSubmit} className="w-full relative z-10">
@@ -303,7 +320,7 @@ export default function ContactPage() {
     const { isLowPowerMode } = usePerformance();
 
     const getSocialItem = (platform: string) => {
-        const link = portfolioData.personal.socialLinks.find(l => l.platform.toLowerCase() === platform);
+        const link = personal.socialLinks.find(l => l.platform.toLowerCase() === platform);
         return {
             name: (link?.platform || platform).charAt(0).toUpperCase() + (link?.platform || platform).slice(1),
             username: link?.username || '@user',
@@ -313,9 +330,9 @@ export default function ContactPage() {
         };
     };
 
-    // Only show platforms that actually have a profile set in portfolioData.personal.socialLinks
+    // Only show platforms that actually have a profile set in personal.socialLinks
     const hasProfile = (platform: string) =>
-        portfolioData.personal.socialLinks.some(l => l.platform.toLowerCase() === platform);
+        personal.socialLinks.some(l => l.platform.toLowerCase() === platform);
     const row1Real = ['linkedin', 'github', 'instagram'].filter(hasProfile).map(getSocialItem);
     const row2Real = ['twitter', 'discord', 'spotify'].filter(hasProfile).map(getSocialItem);
 

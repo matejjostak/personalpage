@@ -4,19 +4,10 @@ import React, { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { WarpBackground } from "@/components/ui/warp-background";
 import { motion, useScroll, useTransform, useSpring, useMotionValueEvent, AnimatePresence } from "framer-motion";
-import { useTheme } from "next-themes";
-import ImageTrail from "@/components/ImageTrail";
 import Image from "next/image";
-import InfiniteMenu from "@/components/InfiniteMenu";
-import { portfolioData } from "@/data/portfolio";
-import { BeamDivider } from "@/components/ui/BeamDivider";
-import ScrollReveal from "@/components/ScrollReveal";
 import { Github, Linkedin, Instagram, MessageSquare, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { useCountUp } from "@/hooks/useCountUp";
-import { SocialCorner } from "@/components/layout/SocialCorner";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 
@@ -26,11 +17,12 @@ import ScrollAdventure from "@/components/ui/animated-scroll";
 import Bucket from "@/components/ui/bucket";
 import { ArgentLoopInfiniteSlider } from "@/components/ui/argent-loop-infinite-slider";
 import { HorizontalTimeline } from "@/components/ui/horizontal-timeline";
-import { CertificateShowcase } from "@/components/ui/certificate-marquee";
-import { GitHubShowcase } from "@/components/ui/github-showcase";
-import KaggleShowcase from "@/components/ui/kaggle-showcase";
-import { WakaTimeShowcase } from "@/components/ui/wakatime-showcase";
-import { ShowcaseStack } from "@/components/ui/showcase-stack";
+// Sections switched off in siteConfig.sections are code-split, so they cost nothing until enabled.
+const CertificateShowcase = dynamic(() => import("@/components/ui/certificate-marquee").then(m => m.CertificateShowcase));
+const GitHubShowcase = dynamic(() => import("@/components/ui/github-showcase").then(m => m.GitHubShowcase));
+const KaggleShowcase = dynamic(() => import("@/components/ui/kaggle-showcase"));
+const WakaTimeShowcase = dynamic(() => import("@/components/ui/wakatime-showcase").then(m => m.WakaTimeShowcase));
+const ShowcaseStack = dynamic(() => import("@/components/ui/showcase-stack").then(m => m.ShowcaseStack));
 
 // Professional Journey entries — values in siteConfig.journey, texts in messages under journey.items.<id>
 const useJourneyEntries = () => {

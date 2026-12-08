@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'fra
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from "@/lib/utils";
-import { portfolioData } from "@/data/portfolio";
+import { personal } from '@/data/personal';
 import { ArrowUpRight } from "lucide-react";
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslations } from 'next-intl';
@@ -85,7 +85,7 @@ export const NavigationShortcuts = () => {
             title: t('shortcuts.volume1'),
             items: [
                 { id: '01', title: t('home'), href: '/#hero' },
-                { id: '02', title: t('resume'), href: portfolioData.personal.resumeUrl, external: true }, // Using existing key for Resume or adding new?
+                { id: '02', title: t('resume'), href: personal.resumeUrl, external: true }, // Using existing key for Resume or adding new?
                 { id: '03', title: t('contact'), href: '/contact' },
             ]
         },

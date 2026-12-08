@@ -1,19 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, useScroll, useTransform, AnimatePresence, useSpring, useMotionValue, useMotionTemplate } from 'framer-motion';
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useIsMobile } from "@/hooks/useIsMobile";
-
-import { Sparkles, Mail, ArrowRight, ArrowDown } from 'lucide-react';
 import { LoadingScreen } from '@/components/layout';
-import { TextPressure } from '@/components/ui/TextPressure';
-import { portfolioData } from '@/data/portfolio';
-import { cn } from "@/lib/utils";
 import { SocialCorner } from '@/components/layout/SocialCorner';
 import { DeferredMount } from '@/components/ui/DeferredMount';
 import { siteConfig } from '@/config/site';
@@ -22,21 +14,15 @@ if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
-const Hyperspeed = dynamic(() => import('@/components/ui/Hyperspeed'), { ssr: false });
-const { hyperspeedPresets } = require('@/components/ui/Hyperspeed');
-
-const Scene3D = dynamic(() => import('@/components/three/Scene3D').then(mod => ({ default: mod.Scene3D })), {
-    ssr: false,
-    loading: () => null
-});
-
 import AboutSection from "@/components/sections/AboutSection";
 import ExpertiseSection from "@/components/sections/ExpertiseSection";
 import { HeroVisual } from "@/components/sections/HeroVisual";
-import StatsSection from "@/components/sections/StatsSection";
 import CTASection from "@/components/sections/CTASection";
 import { usePreloadState } from "@/components/ui/arc-preloader-hero";
 
+
+// Only rendered when enabled in siteConfig.sections — code-split so it costs nothing otherwise.
+const StatsSection = dynamic(() => import('@/components/sections/StatsSection'));
 
 // ─── Helpers (Keeping Original Design) ───────────────────────────────────────
 
@@ -84,14 +70,26 @@ export default function HomePage() {
         }
 
         if (typeof window === 'undefined' || !('ResizeObserver' in window)) return;
+        // Re-measure scroll-linked animations when the page height really changes
+        // (fonts/images arriving). Coalesced: the observer can fire many times in a
+        // row and every refresh forces a full layout of a very tall page.
+        let lastHeight = document.body.offsetHeight;
+        let timer: ReturnType<typeof setTimeout> | undefined;
         const refreshLayout = () => {
             window.dispatchEvent(new Event('resize'));
             ScrollTrigger.refresh();
         };
-        const resizeObserver = new ResizeObserver(() => { refreshLayout(); });
+        const resizeObserver = new ResizeObserver(() => {
+            const height = document.body.offsetHeight;
+            if (height === lastHeight) return;
+            lastHeight = height;
+            clearTimeout(timer);
+            timer = setTimeout(refreshLayout, 150);
+        });
         resizeObserver.observe(document.body);
         window.addEventListener('load', refreshLayout);
         return () => {
+            clearTimeout(timer);
             resizeObserver.disconnect();
             window.removeEventListener('load', refreshLayout);
             ScrollTrigger.getAll().forEach(t => t.kill());
@@ -133,7 +131,7 @@ export default function HomePage() {
                     ease: skipAnimation ? "linear" : [0.16, 1, 0.3, 1], // Expo out for snappy yet smooth feel
                     opacity: { duration: skipAnimation ? 0 : 0.8 }
                 }}
-                className="relative overflow-x-clip will-change-transform will-change-opacity"
+                className="relative overflow-x-clip"
             >
                 <HeroVisual isExiting={isReadyToAnimate} />
 

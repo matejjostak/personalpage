@@ -9,11 +9,12 @@ import Loader from './Loader';
 import { useTranslations } from 'next-intl';
 import { siteConfig } from '@/config/site';
 
-// Three feature slides + one bridge slide. Texts live in messages under `features`.
+// Four feature slides + one bridge slide. Texts live in messages under `features`.
 const FEATURE_LAYOUT = [
-    { visual: <Loader type="web" />, visualSide: 'left', hoverColor: "bg-red-600/10" },
-    { visual: <Loader type="mobile" />, visualSide: 'right', hoverColor: "bg-blue-600/10" },
-    { visual: <Loader type="booking" />, visualSide: 'left', hoverColor: "bg-purple-600/10" },
+    { visual: <Loader type="ai" />, visualSide: 'left', hoverColor: "bg-emerald-600/10" },
+    { visual: <Loader type="web" />, visualSide: 'right', hoverColor: "bg-red-600/10" },
+    { visual: <Loader type="mobile" />, visualSide: 'left', hoverColor: "bg-blue-600/10" },
+    { visual: <Loader type="booking" />, visualSide: 'right', hoverColor: "bg-purple-600/10" },
 ] as const;
 const PAGE_COUNT = FEATURE_LAYOUT.length + 1;
 
@@ -72,7 +73,7 @@ export default function ScrollAdventure() {
     const enterBorderRadius = useTransform(enterProgress, [0, 1], ["40px", "0px"]);
 
     return (
-        <div ref={containerRef} className="relative h-[800vh] w-full pointer-events-none">
+        <div ref={containerRef} className="relative w-full pointer-events-none" style={{ height: `${PAGE_COUNT * 200}vh` }}>
             <motion.div
                 style={{ scale: enterScale, opacity: enterOpacity, borderRadius: enterBorderRadius }}
                 className="sticky top-0 h-screen w-full overflow-hidden bg-background dark:bg-black pointer-events-auto origin-center"
@@ -120,11 +121,11 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
     let exitEnd = base + step * 1.25;
 
     if (index === 0) {
-        exitStart = 0.125;
-        exitEnd = 0.3125;
+        exitStart = step * 0.5;
+        exitEnd = step * 1.25;
     } else if (index === 1) {
-        enterStart = 0.125;
-        enterEnd = 0.3125;
+        enterStart = step * 0.5;
+        enterEnd = step * 1.25;
     }
 
     const leftY = useTransform(
@@ -248,7 +249,7 @@ function CollaboratorsLine() {
             {t('collabIntro')}{' '}
             {siteConfig.collaborators.map((c, i) => (
                 <React.Fragment key={c.name}>
-                    {i > 0 && (i === siteConfig.collaborators.length - 1 ? ' & ' : ', ')}
+                    {i > 0 && ', '}
                     {c.url ? (
                         <a
                             href={c.url}
@@ -263,6 +264,7 @@ function CollaboratorsLine() {
                     )}
                 </React.Fragment>
             ))}
+            {' '}{t('collabMore')}
         </p>
     );
 }

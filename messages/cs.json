@@ -44,7 +44,7 @@
     },
     "hero": {
         "greeting": "Vítejte v mém digitálním prostoru",
-        "subtitle": "Full Stack Developer • Mobilní a webové aplikace • Rezervační systémy",
+        "subtitle": "Forward Deployed Engineer • AI agenti v provozu • Full stack vývoj",
         "cta": {
             "primary": "Prozkoumat projekty",
             "secondary": "Ozvěte se mi",
@@ -52,27 +52,27 @@
         },
         "badge": "K dispozici pro nové příležitosti",
         "scroll": "Posunout dolů",
-        "role": "Full Stack Developer",
+        "role": "Forward Deployed Engineer",
         "description": "Vytvářím <span class='text-primary font-semibold'>software na míru</span>, <span class='text-secondary font-semibold'>webové a mobilní aplikace</span> a <span class='text-accent font-semibold'>rezervační systémy</span>.",
-        "intro": "Ahoj, jsem {name}. Vytvářím software na míru, webové a mobilní aplikace.",
-        "line1": "WEB & MOBILE",
+        "intro": "Ahoj, jsem {name}. Jsem full stack vývojář a dnes hlavně forward deployed engineer: nasazuji AI agenty přímo do vašich aplikací a procesů.",
+        "line1": "FULL STACK",
         "line2a": "SOFT",
         "line2b": "WARE",
         "line3a": "EN",
         "line3b": "GINEER",
-        "collab": "Otevřený spolupráci — v češtině, slovenštině i angličtině.",
-        "location": "PRAHA, CZ — 2026",
+        "collab": "Otevřený spolupráci v češtině, slovenštině i angličtině.",
+        "location": "PRAHA, CZ · 2026",
         "contactCta": "Kontaktujte mě",
         "tooltipContact": "Začít projekt",
         "tooltipProjects": "Podívat se na mé projekty",
         "availability": "K DISPOZICI PRO NOVÉ PROJEKTY",
-        "profileTitle": "Full Stack Developer",
-        "profileDescription": "{name} je full stack developer, který vytváří software na míru, mobilní a webové aplikace, weby a rezervační systémy — od první myšlenky až po ostrý provoz."
+        "profileTitle": "Forward Deployed Engineer",
+        "profileDescription": "{name} je forward deployed engineer a full stack developer. Pochopí, jak vaše firma opravdu funguje, a nasadí AI agenty a software tam, kde šetří čas a peníze. Od prvního rozhovoru po ostrý provoz."
     },
     "about": {
         "title": "O mně",
-        "subtitle": "Full Stack Developer",
-        "description": "Full stack developer zaměřený na software na míru, mobilní a webové aplikace, weby a rezervační systémy.",
+        "subtitle": "Forward Deployed Engineer",
+        "description": "Forward deployed engineer a full stack developer: AI agenti nasazení do aplikací a firemních procesů a software, na kterém běží.",
         "stats": {
             "experience": "Let učení",
             "projects": "Dokončených projektů",
@@ -85,15 +85,15 @@
         "leadIn": {
             "label": "CO DĚLÁM",
             "tagline": "HLAVNÍ ZAMĚŘENÍ",
-            "headlineAI": "Webové a mobilní aplikace.",
-            "headlineData": "Rezervační systémy.",
-            "headlineSoftware": "Software šitý na míru",
-            "thesis": "Vytvářím <span class='text-primary italic font-serif-elegant font-normal'>software na míru</span>, mobilní a webové aplikace, weby a rezervační systémy, které firmy reálně používají každý den.",
-            "scope": "Weby, webové aplikace, aplikace pro iOS a Android a online rezervační systémy — navržené pro reálné klienty, reálný provoz a měřitelné výsledky.",
-            "bridging": "Od první myšlenky až po spuštění.",
-            "integration": "Kromě rozhraní dodávám celý stack: backend a API, databáze, platby, notifikace i administrátorská rozhraní.",
+            "headlineAI": "AI agenti ve vašich aplikacích.",
+            "headlineData": "V ostrém provozu,",
+            "headlineSoftware": "ne v prezentaci",
+            "thesis": "Otevřít si ChatGPT dnes umí každý. Já stavím <span class='text-primary italic font-serif-elegant font-normal'>agenty, kteří odvedou práci</span>. Jsou napojení na vaše data, oprávnění a systémy a běží na kódu, za který ručím.",
+            "scope": "AI agenti a automatizace uvnitř webových a mobilních aplikací, interních nástrojů a rezervačních systémů. Když kolem nich chybí software, postavím ho celý.",
+            "bridging": "Od problému k řešení, které běží v provozu.",
+            "integration": "Agent je k ničemu bez dat a oprávnění. Proto dodávám i backend a API, databáze, platby, notifikace, administraci a napojení na systémy, které už používáte.",
             "signature": "Matej Jošťák",
-            "role": "Software • Mobilní aplikace • Web • Rezervační systémy",
+            "role": "Forward Deployed Engineer • AI agenti • Full stack",
             "aboutMe": "O mně",
             "scroll": "Posunout a prozkoumat",
             "shortStory": "Můj krátký příběh",
@@ -115,7 +115,7 @@
             "title": "NOVÝ VÝZKUM <span class='italic font-serif font-light text-primary lowercase'>a</span> ROZŠIŘOVÁNÍ",
             "agentic": {
                 "title": "AGENTNÍ AI SYSTÉMY",
-                "desc": "Zkoumám autonomní agenty, orchestraci více agentů a rámce pro usuzování — rozšiřuji tak své základy v aplikované AI o systémy schopné samostatného rozhodování."
+                "desc": "Zkoumám autonomní agenty, orchestraci více agentů a rámce pro usuzování, rozšiřuji tak své základy v aplikované AI o systémy schopné samostatného rozhodování."
             },
             "web3": {
                 "title": "WEB3 A BLOCKCHAIN",
@@ -123,10 +123,10 @@
             }
         },
         "profile": {
-            "title": "Vytvářím software, který funguje <br /> pro skutečné lidi a skutečné firmy.",
+            "title": "Rozumím tomu, co stavím. <br /> Ne jen tomu, co mi AI napíše.",
             "narrativeLabel": "Hlavní příběh",
-            "narrative": "Jsem Matej Jošťák, full stack developer. Navrhuji a vytvářím software na míru, mobilní a webové aplikace, weby a rezervační systémy.",
-            "narrative2": "Pracuji na projektech v rámci CZM ČVUT FEL a ve spolupráci s PNH Media a PNH LIMITLESS — spojuji čisté backendové inženýrství s rozhraními, která se příjemně používají.",
+            "narrative": "Jsem Matej Jošťák, full stack developer. Dnes se věnuji hlavně práci forward deployed engineera: nasazuji AI agenty do aplikací a procesů firem a stavím software, na kterém běží.",
+            "narrative2": "Řemeslo jsem se naučil na reálných systémech. Jako Tech Lead v CZM ČVUT FEL vedu vývoj univerzitních systémů v ostrém provozu a vlastní produkty PatchByte a Flow Crew stavím od nuly. AI je pro mě nástroj. Za architekturu, bezpečnost a provoz ručí inženýr.",
             "pillars": {
                 "reliable": {
                     "title": "Robustní návrh",
@@ -167,7 +167,7 @@
                 },
                 {
                     "company": "Advanced Software Engineering Laboratory",
-                    "role": "STÁŽISTA — SYSTÉMOVÝ ANALYTIK",
+                    "role": "STÁŽISTA, SYSTÉMOVÝ ANALYTIK",
                     "desc": "Převod komplexních požadavků do dokumentace SRS a návrh systémových architektur pomocí UML diagramů. Zaměřeno na návrh softwaru."
                 },
                 {
@@ -177,12 +177,12 @@
                 },
                 {
                     "company": "HUMIC Engineering Research Center",
-                    "role": "STÁŽISTA — AI VÝVOJÁŘ",
+                    "role": "STÁŽISTA, AI VÝVOJÁŘ",
                     "desc": "Vývoj modelů pro detekci útoků založených na architektuře Transformer pro kybernetickou bezpečnost. Správa rozsáhlých datových sad v celém ML pipeline."
                 },
                 {
                     "company": "Cyber Physical System Laboratory",
-                    "role": "STÁŽISTA — VÝZKUMNÍK POČÍTAČOVÉHO VIDĚNÍ",
+                    "role": "STÁŽISTA, VÝZKUMNÍK POČÍTAČOVÉHO VIDĚNÍ",
                     "desc": "Kompletní vývoj inteligentních modelů pomocí nejmodernějších architektur hlubokého učení. Implementace ML algoritmů pro reálné využití."
                 }
             ],
@@ -204,7 +204,7 @@
                     "desc": "Soukromá RAG platforma pro inteligentní analýzu dokumentů. Postavena na lokálních LLM přes Ollama, s orchestrací LangChain a vektorovým vyhledáváním ChromaDB."
                 },
                 {
-                    "title": "POLABDC — Správa zubní ordinace",
+                    "title": "POLABDC, Správa zubní ordinace",
                     "desc": "SaaS řešení pro zubní ordinace s podporou AI, predikcí onemocnění, správou fronty v reálném čase a monorepo architekturou (Next.js, Express.js a Python)."
                 }
             ],
@@ -390,15 +390,27 @@
         "faqData": [
             {
                 "q": "Na co se zaměřujete?",
-                "a": "Vytvářím software na míru, mobilní a webové aplikace, weby a rezervační systémy — od první myšlenky a designu přes backend až po nasazení a údržbu."
+                "a": "Hlavně nasazuji AI agenty do aplikací a firemních procesů. Stavím i software kolem nich: webové a mobilní aplikace, rezervační systémy a software na míru. Od prvního rozhovoru přes backend až po provoz a údržbu."
+            },
+            {
+                "q": "Co je forward deployed engineer?",
+                "a": "Inženýr, který nepracuje od stolu podle zadání, ale přímo s vámi: pochopí, jak firma funguje, najde místo, kde AI nebo software ušetří nejvíc práce, a řešení sám nasadí do provozu."
+            },
+            {
+                "q": "Čím se lišíte od někoho, kdo „dělá AI“?",
+                "a": "Zkušeností s provozem. Jako Tech Lead v CZM ČVUT FEL vedu vývoj systémů, které musí fungovat každý den. Vím, co se s agentem stane, když narazí na reálná data, oprávnění a špičky v provozu, a stavím ho tak, aby to vydržel."
             },
             {
                 "q": "Jste k dispozici pro nové projekty?",
-                "a": "Ano. Na projektech pracuji samostatně i ve spolupráci s PNH Media a PNH LIMITLESS. Klidně se mi ozvěte se svým nápadem."
+                "a": "Ano. Pracuji samostatně na volné noze jako forward deployed engineer a full stack developer a beru nové projekty. Klidně se mi ozvěte se svým nápadem."
             },
             {
                 "q": "Jaké technologie používáte?",
-                "a": "Pro web většinou TypeScript, React, Next.js a Node.js, pro mobilní aplikace React Native a pro data PostgreSQL s Prisma — stack ale vždy volím podle konkrétního projektu."
+                "a": "Pro web většinou TypeScript, React, Next.js a Node.js, pro mobilní aplikace React Native a pro data PostgreSQL s Prisma. Stack ale vždy volím podle konkrétního projektu."
+            },
+            {
+                "q": "Děláte i AI integrace na míru?",
+                "a": "Ano. Napojuji jazykové modely (LLM) a AI agenty na vaše data a procesy: chatboty a asistenty, automatizaci rutinní práce, vyhledávání ve firemních dokumentech (RAG) a AI funkce přímo ve vašem webu nebo aplikaci."
             },
             {
                 "q": "Dokážete vytvořit rezervační systém pro mou firmu?",
@@ -441,7 +453,7 @@
     "ctaSection": {
         "title": "Pojďme vytvořit něco",
         "together": "Společně",
-        "subtitle": "Otevřený novým projektům: software na míru, mobilní a webové aplikace, weby a rezervační systémy. Pojďme proměnit váš nápad ve fungující produkt.",
+        "subtitle": "Řekněte mi, co vás dnes stojí nejvíc času. Navrhnu, kde to zvládne AI agent, kde stačí dobrý software a kde se to nevyplatí vůbec.",
         "start": "Najměte mě",
         "work": "Zobrazit projekty",
         "words": {
@@ -451,7 +463,7 @@
             "creative": "Kreativní"
         },
         "ribbon1": "Next.js • React • TypeScript • React Native • Node.js • PostgreSQL • Prisma • Tailwind CSS • Docker • REST API",
-        "ribbon2": "Full Stack Developer • Webový vývojář • Mobilní vývojář • Backend vývojář • Rezervační systémy • Software na míru • Weby • Tech Lead"
+        "ribbon2": "Forward Deployed Engineer • AI agenti v provozu • Full Stack Developer • Integrace LLM • Automatizace procesů • Software na míru • Webové a mobilní aplikace • Rezervační systémy • Tech Lead"
     },
     "stats": {
         "systemStatus": "Stav systému: Analytika aktivní",
@@ -558,17 +570,40 @@
         "close": "Zavřít chat"
     },
     "metadata": {
-        "title": "Matej Jošťák | Full Stack Developer",
-        "description": "Matej Jošťák — full stack developer vytvářející software na míru, mobilní a webové aplikace, weby a rezervační systémy.",
+        "title": "Matej Jošťák | Forward Deployed Engineer & Full Stack Developer, Praha",
+        "description": "Matej Jošťák, forward deployed engineer a full stack developer z Prahy. Nasazuje AI agenty do aplikací a firemních procesů a staví software kolem nich: webové a mobilní aplikace, rezervační systémy a software na míru.",
         "ogLocale": "cs_CZ",
-        "profileAlt": "Portrét Mateje Jošťáka"
+        "profileAlt": "Portrét Mateje Jošťáka",
+        "contactTitle": "Kontakt",
+        "contactDescription": "Kontaktujte Mateje Jošťáka, forward deployed engineera a full stack developera z Prahy. AI agenti v aplikacích, weby, webové a mobilní aplikace a rezervační systémy na míru.",
+        "keywords": [
+            "Matej Jošťák",
+            "forward deployed engineer",
+            "implementace AI agentů do aplikací",
+            "AI agenti pro firmy",
+            "full stack developer Praha",
+            "AI engineer Praha",
+            "AI integrace na míru",
+            "integrace LLM a AI agentů",
+            "AI chatbot na míru",
+            "vývoj webových aplikací",
+            "tvorba webových stránek",
+            "vývoj mobilních aplikací",
+            "rezervační systém na míru",
+            "software na míru",
+            "e-shop na míru",
+            "Next.js vývojář",
+            "React vývojář",
+            "React Native",
+            "freelance programátor Praha"
+        ]
     },
     "profileStats": {
         "badge": "Profesní statistiky",
         "lines": [
-            "Weby, které prodávají. Aplikace, které fungují.",
-            "Systémy, které přijímají rezervace.",
-            "Software, mobilní i webové aplikace —",
+            "AI nástroj si dnes otevře každý.",
+            "Dostat agenta do provozu už ne.",
+            "Zkušenosti z reálných systémů",
             "a čísla, která stojí za mou prací."
         ],
         "items": {
@@ -587,8 +622,20 @@
         "label": "OBLAST",
         "items": [
             {
+                "heading": "AI agenti ve vašich aplikacích",
+                "description": "Agenti, kteří v aplikaci opravdu něco udělají: odpoví zákazníkovi, vyřídí objednávku, zpracují dokument. Jsou napojení na vaše data a systémy a vy máte kontrolu nad tím, co smějí.",
+                "skills": [
+                    "LLM integrace",
+                    "AI agenti",
+                    "Chatboti",
+                    "Automatizace",
+                    "RAG & firemní data",
+                    "MCP & API"
+                ]
+            },
+            {
                 "heading": "Webové aplikace a weby",
-                "description": "Rychlé, moderní weby a webové aplikace — od prezentačních webů po komplexní webové platformy s administrátorským rozhraním a integracemi.",
+                "description": "Rychlé, moderní weby a webové aplikace, od prezentačních webů po komplexní webové platformy s administrátorským rozhraním a integracemi.",
                 "skills": [
                     "Next.js & React",
                     "TypeScript",
@@ -612,7 +659,7 @@
             },
             {
                 "heading": "Rezervační systémy a software na míru",
-                "description": "Online rezervační systémy a software šitý na míru — rezervace, platby, notifikace a nástroje pro zázemí firmy přizpůsobené tomu, jak vaše firma funguje.",
+                "description": "Online rezervační systémy a software šitý na míru: rezervace, platby, notifikace a nástroje pro zázemí firmy přizpůsobené tomu, jak vaše firma funguje.",
                 "skills": [
                     "Online rezervace",
                     "Platby",
@@ -625,7 +672,8 @@
         ],
         "bridgeHeading": "Objevte mou nejnovější práci a kreativní řešení, \nkterá vdechují nápadům život",
         "bridgeSub": "POSUŇTE PRO PROZKOUMÁNÍ",
-        "collabIntro": "Ve spolupráci s"
+        "collabIntro": "Ve spolupráci s",
+        "collabMore": "a další"
     },
     "projectsShowcase": {
         "page": "Stránka",
@@ -634,23 +682,32 @@
         "cta": "Začít projekt",
         "inCollaboration": "s {partner}",
         "items": {
+            "patchbyte": {
+                "category": "AI • Kyberbezpečnost",
+                "description": "PatchByte (patchbyte.com) je můj nejnovější AI projekt: denní bezpečnostní briefing pro vývojáře. Jedna zranitelnost denně a prompt, kterým ji váš AI agent opraví."
+            },
             "moodle": {
                 "category": "E-learning • Backend",
                 "description": "Vývoj platformy Moodle pro ČVUT FEL v rámci CZM ČVUT FEL."
             },
+            "flowcrew": {
+                "category": "E-commerce • Web",
+                "description": "Web pražského běžeckého klubu Flow Crew s předobjednávkami prvního dropu triček, košíkem a tabulkou velikostí."
+            },
             "sabiraliev": {
                 "category": "Osobní značka • Web",
-                "description": "Osobní web pro kouče lidského výkonu, vytvořený ve spolupráci s PNH Media."
+                "description": "Osobní web pro kouče lidského výkonu."
             },
             "doktorzub": {
                 "category": "Zdravotnictví • Web a rezervace",
-                "description": "Web estetické zubní ordinace s online rezervacemi a kalkulátorem cen, vytvořený s PNH Media."
+                "description": "Web estetické zubní ordinace s online rezervacemi a kalkulátorem cen."
             },
             "kukidream": {
                 "category": "E-commerce • Web",
-                "description": "Web značky řemeslné zmrzliny s e-shopem a cateringem, vytvořený ve spolupráci s PNH Media."
+                "description": "Web značky řemeslné zmrzliny s e-shopem a cateringem."
             }
-        }
+        },
+        "comingSoon": "Již brzy"
     },
     "journey": {
         "title": "Profesní cesta",
@@ -658,19 +715,19 @@
         "viewDetails": "Zobrazit detaily",
         "items": {
             "czm-backend": {
-                "role": "Stážista — Backend Developer",
+                "role": "Stážista, Backend Developer",
                 "company": "CZM FEL ČVUT",
                 "description": "Vývoj backendu univerzitních systémů v Centru znalostního managementu (CZM) Fakulty elektrotechnické ČVUT."
             },
             "czm-techlead": {
                 "role": "Tech Lead",
                 "company": "CZM FEL ČVUT",
-                "description": "Vedení technického směřování vývojářského týmu — architektonická rozhodnutí, code review a dodávka univerzitních systémů."
+                "description": "Vedení technického směřování vývojářského týmu: architektonická rozhodnutí, code review a dodávka univerzitních systémů."
             },
-            "pnh-fullstack": {
-                "role": "Full Stack Developer",
-                "company": "PNH Media",
-                "description": "Full stack vývoj webů, webových aplikací a rezervačních systémů pro klienty PNH Media."
+            "freelance-fullstack": {
+                "role": "Forward Deployed Engineer & Full Stack Developer",
+                "company": "Na volné noze",
+                "description": "Nasazování AI agentů do aplikací a procesů klientů a full stack vývoj webů, aplikací a rezervačních systémů. Pro klienty i vlastní produkty PatchByte a Flow Crew."
             }
         }
     }

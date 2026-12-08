@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
-import { usePathname } from "next/navigation";
+import { useAppPathname } from '@/i18n/use-app-pathname';
 import { useTranslations } from "next-intl";
 import { useLenis } from 'lenis/react';
 
@@ -47,7 +47,7 @@ export function ArcRevealHero({
   storageKey,
   children,
 }: ArcRevealHeroProps) {
-  const pathname = usePathname();
+  const pathname = useAppPathname();
   const tNav = useTranslations("navigation");
   const lenis = useLenis();
 

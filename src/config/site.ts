@@ -2,10 +2,23 @@
 // Texts live in messages/{cs,sk,en}.json — this file only holds values that are
 // the same in every language (numbers, URLs, images, feature flags).
 
+export interface SiteProject {
+    id: string;
+    title: string;
+    url: string;
+    partner: { name: string; url: string | null } | null;
+    year: string;
+    image: string;
+    /** Zobrazí pri projekte štítok „Už čoskoro“. */
+    comingSoon?: boolean;
+}
+
 export const siteConfig = {
     name: 'Matej Jošťák',
     shortName: 'JOŠŤÁK',
-    url: 'https://your-domain.com', // TODO: doplniť produkčnú doménu
+    // Produkčná doména (bez lomky na konci). Dá sa prepísať premennou NEXT_PUBLIC_SITE_URL.
+    // Používa ju canonical, sitemap, robots.txt, Open Graph aj JSON-LD.
+    url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://matejjostak.cz').replace(/\/+$/, ''),
     timeZone: 'Europe/Prague',
 
     // Fakturačné údaje zobrazené vo footeri
@@ -21,15 +34,28 @@ export const siteConfig = {
         { key: 'experience', value: 3, suffix: '', href: '/#journey' },
     ],
 
+    // Riadok „V spolupráci s …“ pod službami. Za zoznamom nasleduje text features.collabMore („a ďalší“).
     collaborators: [
-        { name: 'PNH Media', url: null },
-        { name: 'PNH LIMITLESS', url: null },
         { name: 'ČVUT FEL', url: 'https://czm.fel.cvut.cz/' },
-    ],
+        { name: 'Sabir Aliev', url: 'https://sabiraliev.com/' },
+        { name: 'Flow Crew', url: 'https://www.flowcrew.cz/' },
+        { name: 'Doktor Zub', url: 'https://doktorzub.com/' },
+        { name: 'Kuki Dream', url: 'https://kukidream.com/' },
+    ] as readonly { name: string; url: string | null }[],
 
     // Scrollovateľné projekty. Texty (kategória, popis) sú v prekladoch
-    // pod projectsShowcase.items.<id>.
+    // pod projectsShowcase.items.<id>. `partner` je voliteľný.
     projects: [
+        {
+            // Najnovší AI projekt. patchbyte.com — zatiaľ beží na dočasnej adrese, preto `comingSoon`.
+            id: 'patchbyte',
+            title: 'PatchByte',
+            url: 'https://patchbyte-pied.vercel.app/',
+            partner: null,
+            comingSoon: true,
+            year: '2026',
+            image: '/project/patchbyte.jpg',
+        },
         {
             id: 'moodle',
             title: 'Moodle ČVUT FEL',
@@ -39,10 +65,18 @@ export const siteConfig = {
             image: '/project/moodle-fel.jpg',
         },
         {
+            id: 'flowcrew',
+            title: 'Flow Crew',
+            url: 'https://www.flowcrew.cz/',
+            partner: null,
+            year: '2026',
+            image: '/project/flowcrew.jpg',
+        },
+        {
             id: 'sabiraliev',
             title: 'Sabir Aliev',
-            url: 'https://www.sabiraliev.com/',
-            partner: { name: 'PNH Media', url: null },
+            url: 'https://sabiraliev.com/',
+            partner: null,
             year: '2025',
             image: '/project/sabiraliev.jpg',
         },
@@ -50,7 +84,7 @@ export const siteConfig = {
             id: 'doktorzub',
             title: 'Doktor Zub',
             url: 'https://doktorzub.com/',
-            partner: { name: 'PNH Media', url: null },
+            partner: null,
             year: '2025',
             image: '/project/doktorzub.jpg',
         },
@@ -58,17 +92,17 @@ export const siteConfig = {
             id: 'kukidream',
             title: 'Kuki Dream',
             url: 'https://kukidream.com/',
-            partner: { name: 'PNH Media', url: null },
+            partner: null,
             year: '2025',
             image: '/project/kukidream.jpg',
         },
-    ],
+    ] as readonly SiteProject[],
 
     // Professional Journey. Texty sú v prekladoch pod journey.items.<id>.
     journey: [
         { id: 'czm-backend', period: '2025', url: 'https://czm.fel.cvut.cz/' },
         { id: 'czm-techlead', period: '2026', url: 'https://czm.fel.cvut.cz/' },
-        { id: 'pnh-fullstack', period: '2026', url: null },
+        { id: 'freelance-fullstack', period: '2026', url: null },
     ],
 
     // Tech stack v sekcii „My Short Story“

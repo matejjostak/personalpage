@@ -1,31 +1,20 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import React from 'react';
+import { useAppPathname } from '@/i18n/use-app-pathname';
 import { Navbar, Footer } from '@/components/layout';
 import { BackToTop } from '@/components/ui/BackToTop';
 
 export function ConditionalNavigation({ children }: { children: React.ReactNode }) {
-    const pathname = usePathname();
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
+    const pathname = useAppPathname();
     const segments = pathname?.split('/').filter(Boolean) || [];
     const projectsIndex = segments.indexOf('projects');
     const isProjectDetail = projectsIndex !== -1 && segments.length > projectsIndex + 1;
     const blogIndex = segments.indexOf('blog');
     const isBlogDetail = blogIndex !== -1 && segments.length > blogIndex + 1;
 
-    // Default to true for SSR to match the most common initial state,
-    // but only actually render the conditional logic once mounted to avoid mismatches.
+    // Navbar and footer are part of the server HTML (links, billing details).
     const useFullLayout = !(isProjectDetail || isBlogDetail);
-
-    if (!mounted) {
-        return <>{children}</>;
-    }
 
     return (
         <div

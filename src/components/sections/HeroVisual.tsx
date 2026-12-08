@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Separator } from "@/components/ui/separator";
 import { Github, Linkedin, Instagram, ArrowDownRight, Bot, Zap, ExternalLink, MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { portfolioData } from "@/data/portfolio";
+import { personal } from '@/data/personal';
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import Link from 'next/link';
@@ -12,8 +12,7 @@ import { ProfileCard } from "@/components/ui/profile-card";
 import { Spotlight } from "@/components/ui/spotlight-new";
 
 export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
-  const { personal } = portfolioData;
-  const t = useTranslations('hero');
+    const t = useTranslations('hero');
   const githubUrl = personal.socialLinks.find(s => s.platform === 'GitHub')?.url;
   const linkedinUrl = personal.socialLinks.find(s => s.platform === 'LinkedIn')?.url;
   const instagramUrl = personal.socialLinks.find(s => s.platform === 'Instagram')?.url;
@@ -148,7 +147,7 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
         />
       </div>
 
-      <main className="relative flex-1 flex flex-col justify-center pt-40 pb-20 z-10 max-w-[105rem] w-full mx-auto">
+      <div className="relative flex-1 flex flex-col justify-center pt-40 pb-20 z-10 max-w-[105rem] w-full mx-auto">
         <div className="flex relative gap-4 px-6 md:items-center w-full flex-col justify-center">
 
           {/* Follow-Cursor Tooltip */}
@@ -174,6 +173,11 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
             )}
           </AnimatePresence>
 
+          {/* The headline is drawn as three decorated lines; this is the same text as a single real heading. */}
+          <h1 className="sr-only">
+            {personal.name}: {t('line1')} {t('line2a')}{t('line2b')} {t('line3a')}{t('line3b')}
+          </h1>
+
           {/* Line 1: AI & DATA */}
           <div className="md:flex gap-8 items-center relative">
             <motion.p
@@ -195,14 +199,14 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
                   <Github size={32} />
                 </a>
               </div>
-              <motion.h1
+              <motion.div aria-hidden="true"
                 initial={{ opacity: 0, y: 30 }}
                 animate={isExiting ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="text-[clamp(3rem,11vw,13rem)] font-black leading-[0.85] tracking-tighter text-shiny will-change-transform px-4"
               >
                 {t('line1')}
-              </motion.h1>
+              </motion.div>
             </div>
           </div>
 
@@ -229,7 +233,7 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
                   <Instagram size={32} />
                 </a>
               </div>
-              <motion.h1
+              <motion.div aria-hidden="true"
                 initial={{ opacity: 0, y: 30 }}
                 animate={isExiting ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 1.2, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -257,13 +261,13 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
                   <Zap className="w-[0.8em] h-[0.8em] text-sky-400 group-hover:text-sky-300 transition-colors" strokeWidth={2} />
                 </div>
                 <span className="">{t('line2b')}</span>
-              </motion.h1>
+              </motion.div>
             </div>
           </div>
 
           {/* Line 3: EN [ICON] GINEER */}
           <div className="md:flex gap-8 items-center relative">
-            <motion.h1
+            <motion.div aria-hidden="true"
               initial={{ opacity: 0, y: 30 }}
               animate={isExiting ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -290,7 +294,7 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
                 <Bot className="w-[0.85em] h-[0.85em] text-yellow-500 fill-yellow-500/10 group-hover:text-yellow-400 group-hover:fill-yellow-400/20 transition-colors" />
               </div>
               <span className="">{t('line3b')}</span>
-            </motion.h1>
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, x: 20 }}
@@ -327,7 +331,7 @@ export function HeroVisual({ isExiting = false }: { isExiting?: boolean }) {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* Award/Badge Vertical - MOVED TO LEFT */}
       <div

@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { useScroll, useSpring, useTransform, useMotionValue, useVelocity, useAnimationFrame, motion } from 'framer-motion';
+import { useScroll, useSpring, useTransform, useMotionValue, useVelocity, useAnimationFrame, useInView, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
 // Local wrap utility
@@ -53,8 +53,11 @@ export function InfiniteRibbon({
 
     // Refs not needed with new moveBy logic
 
+    const ribbonRef = useRef<HTMLDivElement>(null);
+    const inView = useInView(ribbonRef, { margin: '200px' });
+
     useAnimationFrame((t, delta) => {
-        if (isMobile) return;
+        if (isMobile || !inView) return;
 
         let moveBy = baseVelocity * (delta / 1000);
         if (reverse) moveBy = -moveBy;
@@ -65,6 +68,7 @@ export function InfiniteRibbon({
 
     return (
         <div
+            ref={ribbonRef}
             className={cn("absolute left-1/2 top-1/2 opacity-90 w-[200vw] py-3 overflow-hidden whitespace-nowrap z-10", background, className)}
             style={{
                 transform: `translate(-50%, -50%) rotate(${rotation}deg)`,

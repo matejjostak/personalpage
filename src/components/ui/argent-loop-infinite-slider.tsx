@@ -52,7 +52,7 @@ export function ArgentLoopInfiniteSlider() {
   const imageY = useTransform(smoothProgress, [0, 1], ["-12%", "12%"]);
 
   return (
-    <div ref={containerRef} id="projects" className="relative h-[500vh]">
+    <div ref={containerRef} id="projects" className="relative" style={{ height: `${(PROJECT_DATA.length + 1) * 100}vh` }}>
       <style>{`
         .argent-slider-wrapper {
             position: sticky;
@@ -242,7 +242,7 @@ export function ArgentLoopInfiniteSlider() {
           <motion.div className="project-list" style={{ y: currentY }}>
             {PROJECT_DATA.map((data, i) => (
               <div key={i} className="project" style={{ top: `${i * 100}vh` }}>
-                <motion.img src={data.image} alt={data.title} style={{ y: imageY }} />
+                <motion.img src={data.image} alt="" aria-hidden decoding="async" style={{ y: imageY }} />
               </div>
             ))}
           </motion.div>
@@ -259,7 +259,7 @@ export function ArgentLoopInfiniteSlider() {
                   <motion.div style={{ y: contentInternalY }} className="w-full h-full relative">
                     {PROJECT_DATA.map((data, i) => (
                       <div key={i} className="minimap-img-item" style={{ top: `${i * 250}px` }}>
-                        <img src={data.image} alt={data.title} className="block w-full h-full object-cover" />
+                        <img src={data.image} alt={`${data.title} — ${t(`items.${data.id}.category`)}`} decoding="async" className="block w-full h-full object-cover" />
                       </div>
                     ))}
                   </motion.div>
@@ -272,13 +272,13 @@ export function ArgentLoopInfiniteSlider() {
                         <div key={i} className="minimap-item-info" style={{ top: `${i * 250}px` }}>
                           <div className="minimap-item-info-row">
                             <p className="font-medium opacity-100">{num}</p>
-                            <h4 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-right max-w-[45%] leading-tight">
+                            <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-right max-w-[45%] leading-tight">
                               {data.title}
-                            </h4>
+                            </h3>
                           </div>
                           <div className="minimap-item-info-row">
                             <p className="text-neutral-600 font-medium">
-                              {t(`items.${data.id}.category`)} · {t("inCollaboration", { partner: data.partner.name })}
+                              {t(`items.${data.id}.category`)}{data.partner ? ` · ${t("inCollaboration", { partner: data.partner.name })}` : ""}{data.comingSoon ? ` · ${t("comingSoon")}` : ""}
                             </p>
                             <p className="font-medium tabular-nums text-neutral-600">{data.year}</p>
                           </div>

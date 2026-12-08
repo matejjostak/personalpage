@@ -1,9 +1,8 @@
 "use client";
 import { motion } from 'framer-motion';
 import { FaLinkedinIn, FaGithub, FaInstagram } from "react-icons/fa";
-import { portfolioData } from "@/data/portfolio";
+import { personal } from '@/data/personal';
 import { cn } from "@/lib/utils";
-import { ChatBot } from "@/components/layout/ChatBot";
 import { Bot } from "lucide-react";
 
 interface SocialCornerProps {
@@ -13,9 +12,9 @@ interface SocialCornerProps {
 
 export const SocialCorner = ({ className, delay = 0.5 }: SocialCornerProps) => {
     return null; // Component disabled per user request
-    const linkedinLink = portfolioData.personal.socialLinks.find(s => s.platform === 'LinkedIn')?.url;
-    const instagramLink = portfolioData.personal.socialLinks.find(s => s.platform === 'Instagram')?.url;
-    const githubLink = portfolioData.personal.socialLinks.find(s => s.platform === 'GitHub')?.url;
+    const linkedinLink = personal.socialLinks.find(s => s.platform === 'LinkedIn')?.url;
+    const instagramLink = personal.socialLinks.find(s => s.platform === 'Instagram')?.url;
+    const githubLink = personal.socialLinks.find(s => s.platform === 'GitHub')?.url;
 
     return (
         <motion.div

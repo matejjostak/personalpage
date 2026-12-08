@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect, Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useAppPathname } from '@/i18n/use-app-pathname';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { Spotlight } from '@/components/ui/spotlight-new';
@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/useIsMobile';
-import { portfolioData } from '@/data/portfolio';
+import { personal } from '@/data/personal';
 import { siteConfig } from '@/config/site';
 
 type SocialIconComponent = typeof Github;
@@ -145,7 +145,7 @@ export function Footer() {
     }, []);
 
     const handleCopyEmail = () => {
-        navigator.clipboard.writeText(portfolioData.personal.email);
+        navigator.clipboard.writeText(personal.email);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
@@ -156,12 +156,12 @@ export function Footer() {
         open: { opacity: 1 }
     };
 
-    const pathname = usePathname();
+    const pathname = useAppPathname();
     const isBlog = pathname?.includes('/blog');
     const isBlogDetail = pathname?.includes('/blog/') && pathname.split('/blog/')[1]?.length > 0;
     const isGallery = pathname?.includes('/gallery');
 
-    const previewSocials = portfolioData.personal.socialLinks
+    const previewSocials = personal.socialLinks
         .filter((s: SocialLink) => s.platform !== 'Discord' && s.platform !== 'Spotify')
         .slice(0, 4);
 
@@ -202,7 +202,7 @@ export function Footer() {
                                                 className={`absolute left-0 text-xs md:text-sm font-bold uppercase tracking-widest whitespace-nowrap ${isBlog ? 'text-muted-foreground' : 'text-gradient'}`}
                                             >
                                                 {copyrightIndex === 0
-                                                    ? `${portfolioData.personal.name}.`
+                                                    ? `${personal.name}.`
                                                     : t('copyright')}
                                             </motion.span>
                                         )}
@@ -334,11 +334,11 @@ export function Footer() {
                                                 onMouseEnter={() => setIsEmailHovered(true)}
                                                 onMouseLeave={() => setIsEmailHovered(false)}
                                             >
-                                                {portfolioData.personal.email && (
-                                                    <FooterLink href={`mailto:${portfolioData.personal.email}`}>{t('email')}</FooterLink>
+                                                {personal.email && (
+                                                    <FooterLink href={`mailto:${personal.email}`}>{t('email')}</FooterLink>
                                                 )}
                                                 <AnimatePresence>
-                                                    {isEmailHovered && portfolioData.personal.email && (
+                                                    {isEmailHovered && personal.email && (
                                                         <motion.div
                                                             initial={{ opacity: 0, x: 5 }}
                                                             animate={{ opacity: 1, x: 0 }}
@@ -346,7 +346,7 @@ export function Footer() {
                                                             className="absolute left-full ml-[clamp(8px,1vw,16px)] whitespace-nowrap flex items-center gap-[clamp(4px,0.5vw,8px)] z-50"
                                                         >
                                                             <span className="text-[clamp(12px,1.1vw,18px)] font-medium text-zinc-400 dark:text-zinc-500 select-all">
-                                                                {portfolioData.personal.email}
+                                                                {personal.email}
                                                             </span>
                                                             <button
                                                                 onClick={(e) => {

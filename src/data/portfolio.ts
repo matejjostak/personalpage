@@ -1,30 +1,8 @@
 import { PortfolioData } from '@/types';
+import { personal } from './personal';
 
 export const portfolioData: PortfolioData = {
-    personal: {
-        name: 'Matej Jošťák',
-        title: 'Full Stack Developer',
-        subtitle: 'Full Stack Developer • Software • Mobile & Web Apps • Booking Systems',
-        bio: 'Full stack developer building custom software, mobile and web applications, websites and booking systems. Backend Developer at CZM ČVUT FEL and full stack developer in collaboration with PNH Media and PNH LIMITLESS.',
-        // TODO: nahraď vlastnou fotkou (public/about/matej.jpg)
-        avatar: '/about/matej.jpg',
-        location: 'Praha, Česká republika',
-        // TODO: doplniť kontaktný e-mail a telefón (prázdne = nezobrazí sa)
-        email: '',
-        phone: '',
-        resumeUrl: '/resume',
-        website: '',
-        languages: [
-            { name: 'Slovak', level: 'Native' },
-            { name: 'Czech', level: 'Fluent' },
-            { name: 'English', level: 'Professional' },
-        ],
-        // TODO: doplniť vlastné profily, napr.
-        // { platform: 'GitHub', url: 'https://github.com/...', icon: 'github', username: '...' },
-        // { platform: 'LinkedIn', url: 'https://linkedin.com/in/...', icon: 'linkedin', username: '...' },
-        // { platform: 'Instagram', url: 'https://instagram.com/...', icon: 'instagram', username: '...' },
-        socialLinks: [],
-    },
+    personal,
     projects: [
         {
             id: 'project-1',

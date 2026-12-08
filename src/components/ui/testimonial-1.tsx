@@ -73,7 +73,7 @@ export default function Testimonial1() {
         <div className="text-center max-w-5xl mx-auto relative text-neutral-900 dark:text-white px-4 space-y-1 md:space-y-2">
           {lines.map((line, i) => (
             <div key={i} className="relative block overflow-hidden py-1.5">
-              <motion.h1
+              <motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-20px" }}
@@ -84,7 +84,7 @@ export default function Testimonial1() {
                 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tighter"
               >
                 {line.text}
-              </motion.h1>
+              </motion.p>
 
               {/* The Refined Revealer Block */}
               <motion.div

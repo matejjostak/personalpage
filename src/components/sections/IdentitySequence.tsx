@@ -5,7 +5,7 @@ import { motion, useTransform, useSpring, easeOut, easeInOut, circOut, useMotion
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { portfolioData } from "@/data/portfolio";
+import { personal } from '@/data/personal';
 import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
 import { BrandScroller, BrandScrollerReverse } from "@/components/ui/brand-scroller";
 import { cn } from "@/lib/utils";
@@ -14,11 +14,32 @@ import MagneticEffect from "@/components/ui/MagneticEffect";
 
 const BlurInUpText = ({ text, animate }: { text: string; animate: boolean }) => {
     const words = text.split(" ");
+    // Once the reveal has played, the letters are rendered as plain spans. Before, every
+    // single character kept `will-change` + a `filter` forever, i.e. hundreds of
+    // compositor layers that the browser had to carry through the whole page scroll.
+    const [done, setDone] = React.useState(false);
+
+    if (done) {
+        return (
+            <span aria-label={text}>
+                {words.map((word, wordIndex) => (
+                    <span key={wordIndex} className="inline-block whitespace-pre">
+                        {word.split("").map((char, charIndex) => (
+                            <span key={charIndex} className="inline-block">{char}</span>
+                        ))}
+                        {wordIndex < words.length - 1 && <span className="inline-block">&nbsp;</span>}
+                    </span>
+                ))}
+            </span>
+        );
+    }
+
     return (
         <motion.span
             initial="hidden"
             animate={animate ? "visible" : "hidden"}
             transition={{ staggerChildren: 0.01 }}
+            onAnimationComplete={(definition) => { if (definition === "visible") setDone(true); }}
             aria-label={text}
         >
             {words.map((word, wordIndex) => (
@@ -36,7 +57,7 @@ const BlurInUpText = ({ text, animate }: { text: string; animate: boolean }) => 
                                 }
                             }}
                             className="inline-block"
-                            style={{ willChange: "filter, opacity, transform" }}
+                            style={animate ? { willChange: "filter, opacity, transform" } : undefined}
                         >
                             {char}
                         </motion.span>
@@ -111,7 +132,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
 
     const marqueeItems = [
         <span key="1" className="text-[10rem] md:text-[16rem] font-black uppercase tracking-tighter mx-12 text-black dark:text-white leading-none">
-            {portfolioData.personal.title}
+            {personal.title}
         </span>,
         <div key="icon" className="w-32 h-32 md:w-48 md:h-48 rounded-full bg-[#D1FF4D] flex items-center justify-center mx-12">
             <svg viewBox="0 0 100 100" className="w-20 h-20 md:w-32 md:h-32 fill-black dark:fill-zinc-900">
@@ -231,12 +252,12 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                                                 style={{ y: imageParallaxY }}
                                             >
                                                 <Image
-                                                    src={portfolioData.personal.avatar}
+                                                    src={personal.avatar}
                                                     alt={tMeta("profileAlt")}
                                                     fill
                                                     className="object-cover object-bottom grayscale-0"
-                                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
-                                                    priority
+                                                    sizes="100vw"
+                                                    loading="eager"
                                                 />
                                             </motion.div>
                                         </div>

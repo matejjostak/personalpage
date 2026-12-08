@@ -44,7 +44,7 @@
     },
     "hero": {
         "greeting": "Welcome to my digital space",
-        "subtitle": "Full Stack Developer • Mobile & Web Apps • Booking Systems",
+        "subtitle": "Forward Deployed Engineer • AI Agents in Production • Full Stack Development",
         "cta": {
             "primary": "Explore Projects",
             "secondary": "Get in Touch",
@@ -52,27 +52,27 @@
         },
         "badge": "Available for opportunities",
         "scroll": "Scroll Down",
-        "role": "Full Stack Developer",
+        "role": "Forward Deployed Engineer",
         "description": "Building <span class='text-primary font-semibold'>custom software</span>, <span class='text-secondary font-semibold'>web & mobile apps</span> and <span class='text-accent font-semibold'>booking systems</span>.",
-        "intro": "Hi, I'm {name}. I build custom software, web and mobile apps.",
-        "line1": "WEB & MOBILE",
+        "intro": "Hi, I'm {name}. I'm a full stack developer, today mostly working as a forward deployed engineer: I deploy AI agents straight into your apps and workflows.",
+        "line1": "FULL STACK",
         "line2a": "SOFT",
         "line2b": "WARE",
         "line3a": "EN",
         "line3b": "GINEER",
-        "collab": "Open to collaboration — in Czech, Slovak and English.",
-        "location": "PRAGUE, CZ — 2026",
+        "collab": "Open to collaboration in Czech, Slovak and English.",
+        "location": "PRAGUE, CZ · 2026",
         "contactCta": "Contact me",
         "tooltipContact": "Start a project",
         "tooltipProjects": "See my projects",
         "availability": "AVAILABLE FOR NEW PROJECTS",
-        "profileTitle": "Full Stack Developer",
-        "profileDescription": "{name} is a full stack developer building custom software, mobile and web applications, websites and booking systems — from the first idea to a production launch."
+        "profileTitle": "Forward Deployed Engineer",
+        "profileDescription": "{name} is a forward deployed engineer and full stack developer. He learns how your business actually runs, then ships AI agents and software where they save time and money. From the first conversation to production."
     },
     "about": {
         "title": "About Me",
-        "subtitle": "Full Stack Developer",
-        "description": "Full stack developer focused on custom software, mobile and web applications, websites and booking systems.",
+        "subtitle": "Forward Deployed Engineer",
+        "description": "Forward deployed engineer and full stack developer: AI agents deployed into applications and business workflows, and the software they run on.",
         "stats": {
             "experience": "Years Learning",
             "projects": "Projects Done",
@@ -85,15 +85,15 @@
         "leadIn": {
             "label": "WHAT I DO",
             "tagline": "CORE FOCUS",
-            "headlineAI": "Web & mobile apps.",
-            "headlineData": "Booking systems.",
-            "headlineSoftware": "Software built to measure",
-            "thesis": "I build <span class='text-primary italic font-serif-elegant font-normal'>custom software</span>, mobile and web applications, websites and booking systems that businesses actually use every day.",
-            "scope": "Websites, web applications, iOS & Android apps and online booking systems — designed for real clients, real traffic and measurable results.",
-            "bridging": "From the first idea to launch.",
-            "integration": "Beyond the interface I deliver the whole stack: backend & API, databases, payments, notifications and admin dashboards.",
+            "headlineAI": "AI agents inside your apps.",
+            "headlineData": "In production,",
+            "headlineSoftware": "not in a slide deck",
+            "thesis": "Anyone can open ChatGPT. I build <span class='text-primary italic font-serif-elegant font-normal'>agents that get the work done</span>. They are wired into your data, permissions and systems and run on code I stand behind.",
+            "scope": "AI agents and automation inside web and mobile apps, internal tools and booking systems. Where the software around them is missing, I build all of it.",
+            "bridging": "From the problem to a solution running in production.",
+            "integration": "An agent is useless without data and permissions. So I also deliver the backend & API, databases, payments, notifications, admin and the connections to the systems you already use.",
             "signature": "Matej Jošťák",
-            "role": "Software • Mobile • Web • Booking Systems",
+            "role": "Forward Deployed Engineer • AI Agents • Full Stack",
             "aboutMe": "About Me",
             "scroll": "Scroll to Explore",
             "shortStory": "My Short Story",
@@ -115,7 +115,7 @@
             "title": "EMERGING RESEARCH <span class='italic font-serif font-light text-primary lowercase'>&</span> EXPANSION",
             "agentic": {
                 "title": "AGENTIC AI SYSTEMS",
-                "desc": "Exploring autonomous agents, multi-agent orchestration, and reasoning frameworks — extending my applied AI foundation into self-directed decision-making systems."
+                "desc": "Exploring autonomous agents, multi-agent orchestration, and reasoning frameworks, extending my applied AI foundation into self-directed decision-making systems."
             },
             "web3": {
                 "title": "WEB3 & BLOCKCHAIN",
@@ -123,10 +123,10 @@
             }
         },
         "profile": {
-            "title": "Building software that works <br /> for real people and real businesses.",
+            "title": "I understand what I build. <br /> Not just what the AI writes for me.",
             "narrativeLabel": "Core Narrative",
-            "narrative": "I'm Matej Jošťák, a full stack developer. I design and build custom software, mobile and web applications, websites and booking systems.",
-            "narrative2": "I work on projects at CZM ČVUT FEL and in collaboration with PNH Media and PNH LIMITLESS — combining clean backend engineering with interfaces that are pleasant to use.",
+            "narrative": "I'm Matej Jošťák, a full stack developer. Today I mostly work as a forward deployed engineer: I deploy AI agents into companies' apps and workflows and build the software they run on.",
+            "narrative2": "I learned the craft on real systems. As Tech Lead at CZM ČVUT FEL I lead the development of university systems running in production, and I build my own products PatchByte and Flow Crew from scratch. To me AI is a tool. The engineer answers for architecture, security and uptime.",
             "pillars": {
                 "reliable": {
                     "title": "Robust by Design",
@@ -390,15 +390,27 @@
         "faqData": [
             {
                 "q": "What do you focus on?",
-                "a": "I build custom software, mobile and web applications, websites and booking systems — from the first idea and design to backend, deployment and maintenance."
+                "a": "Mainly I deploy AI agents into applications and business workflows. I also build the software around them: web and mobile apps, booking systems and custom software. From the first conversation through the backend to production and maintenance."
+            },
+            {
+                "q": "What is a forward deployed engineer?",
+                "a": "An engineer who doesn't work from a spec at a distance but directly with you: learns how the business runs, finds where AI or software saves the most work, and ships the solution into production personally."
+            },
+            {
+                "q": "How are you different from someone who just \"does AI\"?",
+                "a": "Production experience. As Tech Lead at CZM ČVUT FEL I lead the development of systems that have to work every day. I know what happens to an agent when it meets real data, permissions and peak load, and I build it to hold up."
             },
             {
                 "q": "Are you available for new projects?",
-                "a": "Yes. I work on projects independently and in collaboration with PNH Media and PNH LIMITLESS. Feel free to reach out with your idea."
+                "a": "Yes. I work independently as a freelance forward deployed engineer and full stack developer and I am taking on new projects. Feel free to reach out with your idea."
             },
             {
                 "q": "What technologies do you use?",
-                "a": "Mostly TypeScript, React, Next.js and Node.js for web, React Native for mobile apps, and PostgreSQL with Prisma for data — but I always choose the stack based on the project."
+                "a": "Mostly TypeScript, React, Next.js and Node.js for web, React Native for mobile apps, and PostgreSQL with Prisma for data. But I always choose the stack based on the project."
+            },
+            {
+                "q": "Do you build custom AI integrations?",
+                "a": "Yes. I connect language models (LLMs) and AI agents to your data and processes: chatbots and assistants, automation of routine work, search over company documents (RAG) and AI features built directly into your website or app."
             },
             {
                 "q": "Can you build a booking system for my business?",
@@ -441,7 +453,7 @@
     "ctaSection": {
         "title": "Let's Build Something",
         "together": "Together",
-        "subtitle": "Open to new projects: custom software, mobile and web applications, websites and booking systems. Let's turn your idea into a product that works.",
+        "subtitle": "Tell me what costs you the most time today. I'll show you where an AI agent can handle it, where good software is enough and where it isn't worth doing at all.",
         "start": "Hire Me",
         "work": "View Projects",
         "words": {
@@ -451,7 +463,7 @@
             "creative": "Creative"
         },
         "ribbon1": "Next.js • React • TypeScript • React Native • Node.js • PostgreSQL • Prisma • Tailwind CSS • Docker • REST API",
-        "ribbon2": "Full Stack Developer • Web Developer • Mobile Developer • Backend Developer • Booking Systems • Custom Software • Websites • Tech Lead"
+        "ribbon2": "Forward Deployed Engineer • AI Agents in Production • Full Stack Developer • LLM Integration • Process Automation • Custom Software • Web & Mobile Apps • Booking Systems • Tech Lead"
     },
     "stats": {
         "systemStatus": "System Status: Analytics Active",
@@ -558,18 +570,41 @@
         "close": "Close chat"
     },
     "metadata": {
-        "title": "Matej Jošťák | Full Stack Developer",
-        "description": "Matej Jošťák — full stack developer building custom software, mobile and web applications, websites and booking systems.",
+        "title": "Matej Jošťák | Forward Deployed Engineer & Full Stack Developer, Prague",
+        "description": "Matej Jošťák, forward deployed engineer and full stack developer based in Prague. Deploys AI agents into applications and business workflows and builds the software around them: web and mobile apps, booking systems and custom software.",
         "ogLocale": "en_US",
-        "profileAlt": "Portrait of Matej Jošťák"
+        "profileAlt": "Portrait of Matej Jošťák",
+        "contactTitle": "Contact",
+        "contactDescription": "Contact Matej Jošťák, forward deployed engineer and full stack developer in Prague. AI agents inside your apps, websites, web and mobile applications and custom booking systems.",
+        "keywords": [
+            "Matej Jošťák",
+            "forward deployed engineer",
+            "AI agent implementation",
+            "AI agents for business",
+            "full stack developer Prague",
+            "AI engineer Prague",
+            "custom AI integrations",
+            "LLM and AI agent integration",
+            "custom AI chatbot",
+            "web application development",
+            "website development",
+            "mobile app development",
+            "custom booking system",
+            "custom software",
+            "e-commerce development",
+            "Next.js developer",
+            "React developer",
+            "React Native",
+            "freelance developer Czech Republic"
+        ]
     },
     "profileStats": {
         "badge": "Professional Statistics",
         "lines": [
-            "Websites that sell. Apps that work.",
-            "Systems that take bookings.",
-            "Software, mobile and web —",
-            "and the numbers behind the work."
+            "Anyone can open an AI tool.",
+            "Getting an agent into production is another story.",
+            "Experience from real systems",
+            "and the numbers behind my work."
         ],
         "items": {
             "projects": {
@@ -587,8 +622,20 @@
         "label": "FEATURE",
         "items": [
             {
+                "heading": "AI Agents Inside Your Apps",
+                "description": "Agents that actually do something in your app: answer a customer, process an order, handle a document. They are connected to your data and systems and you control what they are allowed to do.",
+                "skills": [
+                    "LLM Integration",
+                    "AI Agents",
+                    "Chatbots",
+                    "Automation",
+                    "RAG & Company Data",
+                    "MCP & API"
+                ]
+            },
+            {
                 "heading": "Web Apps & Websites",
-                "description": "Fast, modern websites and web applications — from presentation sites to complex web platforms with admin dashboards and integrations.",
+                "description": "Fast, modern websites and web applications, from presentation sites to complex web platforms with admin dashboards and integrations.",
                 "skills": [
                     "Next.js & React",
                     "TypeScript",
@@ -612,7 +659,7 @@
             },
             {
                 "heading": "Booking Systems & Custom Software",
-                "description": "Online booking systems and software built to measure — reservations, payments, notifications and back-office tools tailored to how your business works.",
+                "description": "Online booking systems and software built to measure: reservations, payments, notifications and back-office tools tailored to how your business works.",
                 "skills": [
                     "Online Booking",
                     "Payments",
@@ -625,7 +672,8 @@
         ],
         "bridgeHeading": "Discover my latest work and creative solutions \nthat bring ideas to life",
         "bridgeSub": "SCROLL TO EXPLORE",
-        "collabIntro": "In collaboration with"
+        "collabIntro": "In collaboration with",
+        "collabMore": "and others"
     },
     "projectsShowcase": {
         "page": "Page",
@@ -634,23 +682,32 @@
         "cta": "Start a project",
         "inCollaboration": "with {partner}",
         "items": {
+            "patchbyte": {
+                "category": "AI • Cybersecurity",
+                "description": "PatchByte (patchbyte.com) is my latest AI project: a daily security briefing for developers. One vulnerability a day and the prompt that lets your AI agent patch it."
+            },
             "moodle": {
                 "category": "E-learning • Backend",
                 "description": "Development of the ČVUT FEL Moodle platform within CZM ČVUT FEL."
             },
+            "flowcrew": {
+                "category": "E-commerce • Web",
+                "description": "Website for the Prague run club Flow Crew with pre-orders for its first T-shirt drop, a cart and a size guide."
+            },
             "sabiraliev": {
                 "category": "Personal Brand • Web",
-                "description": "Personal website for a human performance coach, built in collaboration with PNH Media."
+                "description": "Personal website for a human performance coach."
             },
             "doktorzub": {
                 "category": "Healthcare • Web & Booking",
-                "description": "Aesthetic dental clinic website with online booking and price calculator, built with PNH Media."
+                "description": "Aesthetic dental clinic website with online booking and a price calculator."
             },
             "kukidream": {
                 "category": "E-commerce • Web",
-                "description": "Artisanal ice cream brand website with e-shop and catering, built in collaboration with PNH Media."
+                "description": "Artisanal ice cream brand website with an e-shop and catering."
             }
-        }
+        },
+        "comingSoon": "Coming soon"
     },
     "journey": {
         "title": "Professional Journey",
@@ -665,12 +722,12 @@
             "czm-techlead": {
                 "role": "Tech Lead",
                 "company": "CZM FEL ČVUT",
-                "description": "Leading the technical direction of the development team — architecture decisions, code reviews and delivery of university systems."
+                "description": "Leading the technical direction of the development team: architecture decisions, code reviews and delivery of university systems."
             },
-            "pnh-fullstack": {
-                "role": "Full Stack Developer",
-                "company": "PNH Media",
-                "description": "Full stack development of websites, web applications and booking systems for PNH Media clients."
+            "freelance-fullstack": {
+                "role": "Forward Deployed Engineer & Full Stack Developer",
+                "company": "Freelance",
+                "description": "Deploying AI agents into clients' apps and workflows, plus full stack development of websites, apps and booking systems. For clients and for my own products PatchByte and Flow Crew."
             }
         }
     }
