@@ -33,7 +33,7 @@ export default function Testimonial1() {
     decimals: 0,
     label: t(`items.${stat.key}.label`),
     cta: t(`items.${stat.key}.cta`),
-    unit: stat.key === "experience" ? t("items.experience.suffix", { count: stat.value }) : stat.suffix,
+    text: t(`items.${stat.key}.value`),
   }));
 
   const lineStyles = [
@@ -45,30 +45,8 @@ export default function Testimonial1() {
   const lines = (t.raw("lines") as string[]).map((text, i) => ({ text, ...lineStyles[i % lineStyles.length] }));
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen w-full grid place-content-center py-16 px-4 md:px-8 lg:px-16 relative">
+    <div className="bg-white dark:bg-black min-h-screen w-full grid place-content-center py-10 md:py-16 px-4 md:px-8 lg:px-16 relative">
       <div className="max-w-6xl mx-auto">
-        {/* Community Badge */}
-        <div className="flex justify-center mb-6">
-          <div className="bg-[#f1efec] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 text-black dark:text-white px-5 py-1.5 rounded-full text-xs uppercase tracking-wider font-semibold flex items-center gap-2.5 shadow-sm">
-            <span className="relative flex h-2.5 w-2.5">
-              <motion.span
-                animate={{
-                  scale: [1, 2, 1],
-                  opacity: [0.6, 0, 0.6],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute inline-flex h-full w-full rounded-full bg-green-400/60"
-              />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
-            </span>
-            {t("badge")}
-          </div>
-        </div>
-
         {/* Main Heading with Refined Block Reveal Animation */}
         <div className="text-center max-w-5xl mx-auto relative text-neutral-900 dark:text-white px-4 space-y-1 md:space-y-2">
           {lines.map((line, i) => (
@@ -81,7 +59,7 @@ export default function Testimonial1() {
                   delay: line.delay + 0.35,
                   duration: 0.01
                 }}
-                className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tighter"
+                className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tighter"
               >
                 {line.text}
               </motion.p>
@@ -109,7 +87,7 @@ export default function Testimonial1() {
         </div>
 
         {/* Glassmorphic Stats Bar */}
-        <div className="sm:flex grid grid-cols-2 gap-8 max-w-3xl bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl mt-12 w-full mx-auto px-8 py-10 border rounded-2xl border-white/20 dark:border-white/5 shadow-2xl relative overflow-hidden">
+        <div className="sm:flex grid grid-cols-2 gap-8 max-w-3xl bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl mt-8 md:mt-12 w-full mx-auto px-5 py-6 md:px-8 md:py-10 border rounded-2xl border-white/20 dark:border-white/5 shadow-2xl relative overflow-hidden">
           {/* Subtle Background Glow inside the bar */}
           <div className="absolute top-0 left-1/4 w-1/2 h-full bg-blue-500/5 blur-[100px] pointer-events-none" />
 
@@ -131,8 +109,7 @@ export default function Testimonial1() {
                     {stat.label}
                   </span>
                   <div className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tighter flex items-baseline">
-                    <Counter value={stat.value} decimals={stat.decimals} />
-                    <span className="text-lg sm:text-2xl ml-0.5">{stat.unit}</span>
+                    {stat.text}
                   </div>
                 </div>
 

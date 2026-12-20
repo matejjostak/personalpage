@@ -1,10 +1,12 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { portfolioData } from '@/data/portfolio';
-import { SplineScene } from '@/components/ui/SplineScene';
+// Browser-only (WebGL / pdf.js): loaded on the client so it stays out of the server bundle.
+const SplineScene = dynamic(() => import('@/components/ui/SplineScene').then((m) => m.SplineScene), { ssr: false });
 import { TextPressure } from '@/components/ui/TextPressure';
 import { KineticTechGrid } from '@/components/ui/KineticTechGrid';
 import { ArchedTechIconsInteractive } from '@/components/ui/ArchedTechIcons';

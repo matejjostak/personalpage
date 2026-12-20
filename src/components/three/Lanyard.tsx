@@ -62,13 +62,13 @@ export function Lanyard({
                     <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-blue-500/10 to-purple-500/20 rounded-[3rem] blur-2xl opacity-50 group-hover:opacity-100 transition-opacity" />
                     <div className="relative w-64 aspect-[1.5/2.3] bg-[#0a0a12]/90 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col items-center justify-center text-center p-6">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-blue-500 to-purple-500" />
-                        <div className="relative w-32 h-32 mb-6 rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl">
+                        {portfolioData.personal.avatar && <div className="relative w-32 h-32 mb-6 rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl">
                             <img
                                 src={portfolioData.personal.avatar}
                                 alt={portfolioData.personal.name}
                                 className="w-full h-full object-cover"
                             />
-                        </div>
+                        </div>}
                         <div className="space-y-2">
                             <h3 className="text-xl font-bold text-white tracking-tight">
                                 {portfolioData.personal.name}

@@ -143,7 +143,7 @@ const AboutLeadIn = () => {
                         transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } 
                     }
                 }}
-                className="relative w-full bg-white dark:bg-black border border-red-600/20 dark:border-red-600/40 p-6 md:p-12 lg:p-16 overflow-hidden shadow-xl dark:shadow-2xl transition-colors duration-500 group"
+                className="relative w-full bg-white dark:bg-black border border-red-600/20 dark:border-red-600/40 p-6 md:p-12 lg:p-16 [@media(min-width:768px)_and_(max-height:820px)]:!p-8 overflow-hidden shadow-xl dark:shadow-2xl transition-colors duration-500 group"
             >
 
                 {/* 1. Grid Background Overlay (Dynamic Colors) */}
@@ -171,15 +171,15 @@ const AboutLeadIn = () => {
                 {/* 4. Content Layer */}
                 <div className="relative z-10">
                     {/* Top Tagline */}
-                    <div className="flex justify-between items-start mb-6 md:mb-10">
+                    <div className="flex justify-between items-start mb-6 md:mb-10 [@media(min-width:768px)_and_(max-height:820px)]:!mb-4">
                         <span className="text-red-600 dark:text-red-500 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em]">{t('leadIn.tagline')}</span>
                         <span className="text-zinc-400 dark:text-zinc-600 text-[9px] font-mono tracking-widest uppercase hidden md:block">{t('leadIn.role')}</span>
                     </div>
 
                     {/* Massive Typography - Quote Style */}
-                    <div className="mb-8 md:mb-14 relative cursor-default">
+                    <div className="mb-8 md:mb-14 [@media(min-width:768px)_and_(max-height:820px)]:!mb-6 relative cursor-default">
                         {/* Original Text with glow */}
-                        <h2 className="text-[32px] sm:text-[48px] md:text-[64px] lg:text-[76px] xl:text-[88px] font-bold tracking-tight leading-[0.92] text-zinc-900 dark:text-white transition-all duration-700 group-hover:drop-shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:group-hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        <h2 className="text-[32px] sm:text-[48px] md:text-[64px] lg:text-[76px] xl:text-[88px] [@media(min-width:768px)_and_(max-height:820px)]:!text-[52px] font-bold tracking-tight leading-[0.92] text-zinc-900 dark:text-white transition-all duration-700 group-hover:drop-shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:group-hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]">
                             <span className="text-zinc-300 dark:text-zinc-700 mr-2 transition-colors duration-700 group-hover:text-zinc-400 dark:group-hover:text-zinc-500">"</span>
                             {t('leadIn.headlineAI')} <span className="text-zinc-400 dark:text-zinc-500 font-medium transition-colors duration-700 group-hover:text-zinc-600 dark:group-hover:text-zinc-300">{t('leadIn.headlineData')}</span> <br className="hidden md:block" />
                             <span className="font-serif italic font-normal text-zinc-900 dark:text-white lowercase opacity-90 transition-opacity duration-700 group-hover:opacity-100">{t('leadIn.headlineSoftware')}</span>
@@ -188,7 +188,7 @@ const AboutLeadIn = () => {
                     </div>
 
                     {/* Detail Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 border-t border-zinc-100 dark:border-zinc-900 pt-8 md:pt-12">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 border-t border-zinc-100 dark:border-zinc-900 pt-8 md:pt-12 [@media(min-width:768px)_and_(max-height:820px)]:!pt-6">
                         {/* Left narrative */}
                         <div className="md:col-span-5">
                             <p
@@ -484,7 +484,7 @@ const ScrollHijackSection = () => {
     const exitBorderRadius = useTransform(exitProgress, [0, 1], ["0px", "40px"]);
 
     return (
-        <div ref={sectionRef} className="relative h-[600vh]">
+        <div ref={sectionRef} className="relative h-[400vh] md:h-[600vh]">
             <div className="sticky top-0 h-screen w-full overflow-hidden z-10">
                 <motion.div
                     style={{ scale: exitScale, opacity: exitOpacity, borderRadius: exitBorderRadius }}
@@ -540,6 +540,7 @@ export default function AboutSection() {
     const yLeadIn = useTransform(scrollYProgress, [0, 0.12], [0, -80]);
 
     const leadInTriggerRef = useRef(null);
+    const isMobile = useIsMobile();
 
     return (
         <section
@@ -548,9 +549,10 @@ export default function AboutSection() {
             className="relative bg-background text-foreground dark:bg-black dark:text-white transition-colors duration-500"
         >
             {/* 1. STICKY PLANE - Lead-in */}
-            <div className="sticky top-0 h-screen w-full flex items-center justify-center z-0 overflow-hidden pointer-events-none">
+            <div className="relative py-24 md:py-0 md:sticky top-0 md:h-screen w-full flex items-center justify-center z-0 md:overflow-hidden pointer-events-none">
                 <motion.div
-                    style={{ scale, opacity, y: yLeadIn }}
+                    // On phones the lead-in scrolls normally, so the scroll-linked fade is not needed.
+                    style={isMobile ? undefined : { scale, opacity, y: yLeadIn }}
                     className="relative px-4 md:px-6 w-full max-w-[1700px] mx-auto"
                     ref={leadInTriggerRef}
                 >
@@ -559,7 +561,7 @@ export default function AboutSection() {
             </div>
 
             {/* 2. OVERLAY LAYER - Hijack Zone & Footer */}
-            <div className="relative pointer-events-none mt-[20vh] md:mt-[20vh]">
+            <div className="relative pointer-events-none mt-0 md:mt-[20vh]">
                 {/* Content wrapper with background - rounded corners removed to allow animated border to control the shape */}
                 <div className="bg-background dark:bg-black transition-colors duration-500 pointer-events-auto relative">
 

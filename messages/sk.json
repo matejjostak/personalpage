@@ -126,7 +126,7 @@
             "title": "Rozumiem tomu, čo staviam. <br /> Nielen tomu, čo mi AI napíše.",
             "narrativeLabel": "Hlavný príbeh",
             "narrative": "Som Matej Jošťák, full stack developer. Dnes sa venujem hlavne práci forward deployed engineera: nasadzujem AI agentov do aplikácií a procesov firiem a staviam softvér, na ktorom bežia.",
-            "narrative2": "Remeslo som sa naučil na reálnych systémoch. Ako Tech Lead v CZM ČVUT FEL vediem vývoj univerzitných systémov v ostrej prevádzke a vlastné produkty PatchByte a Flow Crew staviam od nuly. AI je pre mňa nástroj. Za architektúru, bezpečnosť a prevádzku ručí inžinier.",
+            "narrative2": "Remeslo som sa naučil na reálnych systémoch. Ako Tech Lead v CZM ČVUT FEL vediem vývoj univerzitných systémov v ostrej prevádzke a vlastný produkt Flow Crew staviam od nuly. AI je pre mňa nástroj. Za architektúru, bezpečnosť a prevádzku ručí inžinier.",
             "pillars": {
                 "reliable": {
                     "title": "Robustný dizajn",
@@ -599,7 +599,6 @@
         ]
     },
     "profileStats": {
-        "badge": "Profesionálne štatistiky",
         "lines": [
             "AI nástroj si dnes otvorí každý.",
             "Dostať agenta do prevádzky už nie.",
@@ -609,12 +608,13 @@
         "items": {
             "projects": {
                 "label": "Dokončené projekty",
-                "cta": "Zobraziť projekty"
+                "cta": "Zobraziť projekty",
+                "value": "10+"
             },
             "experience": {
                 "label": "Profesionálne skúsenosti",
-                "suffix": "{count, plural, one { rok} few { roky} other { rokov}}",
-                "cta": "Preskúmať cestu"
+                "cta": "Preskúmať cestu",
+                "value": "4+ roky"
             }
         }
     },
@@ -683,8 +683,8 @@
         "inCollaboration": "s {partner}",
         "items": {
             "patchbyte": {
-                "category": "AI • Kyberbezpečnosť",
-                "description": "PatchByte (patchbyte.com) je môj najnovší AI projekt: denný bezpečnostný briefing pre vývojárov. Jedna zraniteľnosť denne a prompt, ktorým ju váš AI agent opraví."
+                "category": "Už čoskoro",
+                "description": "Nový projekt, ktorý čoskoro predstavíme."
             },
             "moodle": {
                 "category": "E-learning • Backend",
@@ -698,13 +698,17 @@
                 "category": "Osobná značka • Web",
                 "description": "Osobná webová stránka pre trénera ľudského výkonu."
             },
-            "doktorzub": {
-                "category": "Zdravotníctvo • Web a rezervácie",
-                "description": "Webová stránka estetickej zubnej kliniky s online rezerváciou a kalkulačkou cien."
+            "wdcwc": {
+                "category": "Kreatívne štúdio • Web",
+                "description": "Web pražského kreatívneho produkčného štúdia: filmy, kampane, fotografia, brand identity a 3D/AR/VR pre značky po celom svete."
             },
             "kukidream": {
                 "category": "E-commerce • Web",
                 "description": "Webová stránka remeselnej zmrzlinárskej značky s e-shopom a cateringom."
+            },
+            "reflo": {
+                "category": "AI • Pripravujeme",
+                "description": "Nový projekt, na ktorom práve pracujem. Viac už čoskoro."
             }
         },
         "comingSoon": "Už čoskoro"
@@ -727,7 +731,7 @@
             "freelance-fullstack": {
                 "role": "Forward Deployed Engineer & Full Stack Developer",
                 "company": "Na voľnej nohe",
-                "description": "Nasadzovanie AI agentov do aplikácií a procesov klientov a full stack vývoj webov, aplikácií a rezervačných systémov. Pre klientov aj vlastné produkty PatchByte a Flow Crew."
+                "description": "Nasadzovanie AI agentov do aplikácií a procesov klientov a full stack vývoj webov, aplikácií a rezervačných systémov. Pre klientov aj vlastný produkt Flow Crew."
             }
         }
     }

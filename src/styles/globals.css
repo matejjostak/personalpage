@@ -530,25 +530,6 @@ html, body, * {
   }
 }
 
-@theme inline {
-  @keyframes marquee-left {
-  from {
-    transform: translateX(0);
-    }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-    }
-  }
-  @keyframes marquee-right {
-  from {
-    transform: translateX(calc(-100% - var(--gap)));
-    }
-  to {
-    transform: translateX(0);
-    }
-  }
-}
-
 /* Bulletproof Native Compositor Arc Animations - Bypassing JS Main Thread Ghosting */
 @keyframes arc-spin {
   from { transform: translateZ(0) rotate(0deg); }

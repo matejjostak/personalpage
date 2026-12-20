@@ -251,14 +251,18 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                                                 className="relative h-full w-full" 
                                                 style={{ y: imageParallaxY }}
                                             >
-                                                <Image
+                                                {personal.avatar ? <Image
                                                     src={personal.avatar}
                                                     alt={tMeta("profileAlt")}
                                                     fill
                                                     className="object-cover object-bottom grayscale-0"
                                                     sizes="100vw"
                                                     loading="eager"
-                                                />
+                                                /> : (
+                                                    <div className="absolute inset-0 flex items-end justify-center pb-[30vh] select-none">
+                                                        <span className="text-[22vw] md:text-[16vw] font-black tracking-tighter leading-none text-foreground/10">{personal.name}</span>
+                                                    </div>
+                                                )}
                                             </motion.div>
                                         </div>
                                     </div>

@@ -52,7 +52,7 @@ export function siteGraph(locale: Locale, messages: Messages) {
     const description = messages.metadata.description as string;
     const services = messages.features.items as { heading: string; description: string }[];
     const sameAs = personal.socialLinks.map((s) => s.url).filter(Boolean);
-    const image = `${siteConfig.url}${personal.avatar}`;
+    const image = `${siteConfig.url}${personal.avatar || OG_IMAGE.url}`;
 
     return {
         '@context': 'https://schema.org',
@@ -133,7 +133,7 @@ export function projectsGraph(locale: Locale, messages: Messages) {
             item: {
                 '@type': 'CreativeWork',
                 name: project.title,
-                url: project.url,
+                ...(project.url ? { url: project.url } : {}),
                 description: items[project.id]?.description,
                 genre: items[project.id]?.category,
                 dateCreated: project.year,

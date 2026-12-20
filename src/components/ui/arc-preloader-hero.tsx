@@ -13,6 +13,10 @@ import { useAppPathname } from '@/i18n/use-app-pathname';
 import { useTranslations } from "next-intl";
 import { useLenis } from 'lenis/react';
 
+// Phones and users who asked for less motion get the page straight away: the intro
+// animations cost seconds of blank screen on a mobile CPU and hurt LCP.
+export const SKIP_INTRO_QUERY = "(max-width: 767px), (prefers-reduced-motion: reduce)";
+
 export type PreloadPhase = "intro" | "text" | "reveal" | "done";
 export const PreloadContext = React.createContext<{ isPreloading: boolean, phase: PreloadPhase }>({ isPreloading: true, phase: "intro" });
 export const usePreloadState = () => React.useContext(PreloadContext);
@@ -60,6 +64,7 @@ export function ArcRevealHero({
   // 1: Text appears (held by greetingHold)
   // 1 -> 2: Black curve lifts up to reveal page
   const progress = useMotionValue(0);
+  const skipIntroRef = React.useRef(false);
 
   // Synchronously handle route change during render! 
   // This PREVENTS the new page from appearing BEFORE the preloader animation starts!
@@ -69,7 +74,9 @@ export function ArcRevealHero({
     setPrevPathname(pathname);
     
     // Skip preloader if navigating back to the main listing page from a detail page
-    if (!isBackToProjects && !isBackToBlog) {
+    if (skipIntroRef.current) {
+        setPhase("done");
+    } else if (!isBackToProjects && !isBackToBlog) {
         setPhase("intro");
         setIndex(0);
         progress.set(0);
@@ -162,6 +169,12 @@ export function ArcRevealHero({
 
   // Check initial load overrides
   React.useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia(SKIP_INTRO_QUERY).matches) {
+        skipIntroRef.current = true;
+        setPhase("done");
+        return;
+    }
+
     // For homepage first load, if the original hello loader will run, skip this one
     if (pathname === '/' && typeof window !== 'undefined') {
         const isLoaded = sessionStorage.getItem('portfolioLoaded');
@@ -253,7 +266,7 @@ export function ArcRevealHero({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
             className={cn(
-              "fixed inset-0 z-[999] h-screen w-full overflow-hidden", // changed w-screen to w-full
+              "fixed inset-0 z-[999] h-screen w-full overflow-hidden max-md:hidden motion-reduce:hidden",
               introClassName,
             )}
           >

@@ -12,6 +12,7 @@ const toolItems = siteConfig.tools;
 
 const ScrollerItem = ({ name, icon }: { name: string; icon: string }) => (
     <div className="flex items-center gap-4 px-12 py-4 transition-all duration-300 group">
+        {icon && (
         <div className="relative w-10 h-10 flex-shrink-0 transition-all duration-500">
             <Image
                 src={icon}
@@ -21,6 +22,7 @@ const ScrollerItem = ({ name, icon }: { name: string; icon: string }) => (
                 unoptimized
             />
         </div>
+        )}
         <p className="text-xl font-bold text-zinc-600 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors duration-500 whitespace-nowrap">
             {name}
         </p>

@@ -12,7 +12,7 @@ export function GET() {
     const projects = siteConfig.projects.map((p) => {
         const text = (en.projectsShowcase.items as Record<string, { category: string; description: string }>)[p.id];
         const partner = p.partner ? ` Built with ${p.partner.name}.` : '';
-        return `- [${p.title}](${p.url}) (${p.year}${p.comingSoon ? ', coming soon' : ''}, ${text.category.replace(' • ', ', ')}): ${text.description}${partner}`;
+        return `- ${p.url ? `[${p.title}](${p.url})` : p.title} (${p.year}${p.comingSoon ? ', coming soon' : ''}, ${text.category.replace(' • ', ', ')}): ${text.description}${partner}`;
     });
     const journey = siteConfig.journey.map((j) => {
         const text = (en.journey.items as Record<string, { role: string; company: string; description: string }>)[j.id];

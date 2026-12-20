@@ -126,7 +126,7 @@
             "title": "Rozumím tomu, co stavím. <br /> Ne jen tomu, co mi AI napíše.",
             "narrativeLabel": "Hlavní příběh",
             "narrative": "Jsem Matej Jošťák, full stack developer. Dnes se věnuji hlavně práci forward deployed engineera: nasazuji AI agenty do aplikací a procesů firem a stavím software, na kterém běží.",
-            "narrative2": "Řemeslo jsem se naučil na reálných systémech. Jako Tech Lead v CZM ČVUT FEL vedu vývoj univerzitních systémů v ostrém provozu a vlastní produkty PatchByte a Flow Crew stavím od nuly. AI je pro mě nástroj. Za architekturu, bezpečnost a provoz ručí inženýr.",
+            "narrative2": "Řemeslo jsem se naučil na reálných systémech. Jako Tech Lead v CZM ČVUT FEL vedu vývoj univerzitních systémů v ostrém provozu a vlastní produkt Flow Crew stavím od nuly. AI je pro mě nástroj. Za architekturu, bezpečnost a provoz ručí inženýr.",
             "pillars": {
                 "reliable": {
                     "title": "Robustní návrh",
@@ -599,7 +599,6 @@
         ]
     },
     "profileStats": {
-        "badge": "Profesní statistiky",
         "lines": [
             "AI nástroj si dnes otevře každý.",
             "Dostat agenta do provozu už ne.",
@@ -609,12 +608,13 @@
         "items": {
             "projects": {
                 "label": "Dokončených projektů",
-                "cta": "Zobrazit projekty"
+                "cta": "Zobrazit projekty",
+                "value": "10+"
             },
             "experience": {
                 "label": "Praxe v oboru",
-                "suffix": "{count, plural, one { rok} few { roky} other { let}}",
-                "cta": "Prozkoumat cestu"
+                "cta": "Prozkoumat cestu",
+                "value": "4+ roky"
             }
         }
     },
@@ -683,8 +683,8 @@
         "inCollaboration": "s {partner}",
         "items": {
             "patchbyte": {
-                "category": "AI • Kyberbezpečnost",
-                "description": "PatchByte (patchbyte.com) je můj nejnovější AI projekt: denní bezpečnostní briefing pro vývojáře. Jedna zranitelnost denně a prompt, kterým ji váš AI agent opraví."
+                "category": "Již brzy",
+                "description": "Nový projekt, který brzy představíme."
             },
             "moodle": {
                 "category": "E-learning • Backend",
@@ -698,13 +698,17 @@
                 "category": "Osobní značka • Web",
                 "description": "Osobní web pro kouče lidského výkonu."
             },
-            "doktorzub": {
-                "category": "Zdravotnictví • Web a rezervace",
-                "description": "Web estetické zubní ordinace s online rezervacemi a kalkulátorem cen."
+            "wdcwc": {
+                "category": "Kreativní studio • Web",
+                "description": "Web pražského kreativního produkčního studia: filmy, kampaně, fotografie, brand identity a 3D/AR/VR pro značky po celém světě."
             },
             "kukidream": {
                 "category": "E-commerce • Web",
                 "description": "Web značky řemeslné zmrzliny s e-shopem a cateringem."
+            },
+            "reflo": {
+                "category": "AI • Připravujeme",
+                "description": "Nový projekt, na kterém právě pracuji. Více již brzy."
             }
         },
         "comingSoon": "Již brzy"
@@ -727,7 +731,7 @@
             "freelance-fullstack": {
                 "role": "Forward Deployed Engineer & Full Stack Developer",
                 "company": "Na volné noze",
-                "description": "Nasazování AI agentů do aplikací a procesů klientů a full stack vývoj webů, aplikací a rezervačních systémů. Pro klienty i vlastní produkty PatchByte a Flow Crew."
+                "description": "Nasazování AI agentů do aplikací a procesů klientů a full stack vývoj webů, aplikací a rezervačních systémů. Pro klienty i vlastní produkt Flow Crew."
             }
         }
     }

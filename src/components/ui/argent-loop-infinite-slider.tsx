@@ -286,14 +286,14 @@ export function ArgentLoopInfiniteSlider() {
                             <p className="lowercase opacity-80 font-medium leading-relaxed max-w-[35%] text-[10px]">
                               {t(`items.${data.id}.description`)}
                             </p>
-                            <a
+                            {data.url && <a
                                 href={data.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="pointer-events-auto font-medium text-[10px] opacity-60 hover:opacity-100 hover:text-black transition-all duration-300 text-right group/link"
                             >
                               <span className="border-b border-black/10 group-hover/link:border-black pb-1">{t("viewMore")}</span>
-                            </a>
+                            </a>}
                           </div>
                         </div>
                       );

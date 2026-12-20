@@ -23,7 +23,7 @@ export function ProfileCard(props: ProfileCardProps) {
     name = "Michael Chen",
     title = "Senior Software Engineer, Cloud Infrastructure",
     description = "Michael Chen is a seasoned software engineer at TechFlow Solutions with over 8 years of experience building scalable cloud infrastructure and microservices. He specializes in DevOps automation and leads the platform engineering team that serves millions of users daily.",
-    imageUrl = "https://plus.unsplash.com/premium_photo-1689977807477-a579eda91fa2?q=80&w=600&auto=format&fit=crop&fm=webp&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    imageUrl = '',
     githubUrl = "#",
     twitterUrl = "#",
     youtubeUrl = "#",
@@ -54,7 +54,7 @@ export function ProfileCard(props: ProfileCardProps) {
       {/* Desktop */}
       <div className='hidden md:flex relative items-center'>
         {/* Square Image */}
-        <div className='w-[480px] h-[480px] rounded-[2.5rem] overflow-hidden bg-gray-200 dark:bg-gray-800 flex-shrink-0 shadow-2xl relative z-0'>
+        {imageUrl && <div className='w-[480px] h-[480px] rounded-[2.5rem] overflow-hidden bg-gray-200 dark:bg-gray-800 flex-shrink-0 shadow-2xl relative z-0'>
           <Image
             src={imageUrl}
             alt={name}
@@ -64,13 +64,13 @@ export function ProfileCard(props: ProfileCardProps) {
             draggable={false}
             priority
           />
-        </div>
+        </div>}
         {/* Overlapping Card - Rectangular & Centered */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className='bg-white dark:bg-[#161616] rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-10 ml-[-100px] z-10 w-[600px] border border-black/5 dark:border-white/5 flex flex-col justify-center'
+          className={`bg-white dark:bg-[#161616] rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-10 ${imageUrl ? 'ml-[-100px]' : 'ml-4'} z-10 w-[600px] border border-black/5 dark:border-white/5 flex flex-col justify-center`}
         >
           <div className='mb-6'>
             <h2 className='text-3xl font-bold text-black dark:text-white mb-1 tracking-tight'>
@@ -111,7 +111,7 @@ export function ProfileCard(props: ProfileCardProps) {
         className='md:hidden max-w-sm mx-auto text-center bg-white dark:bg-zinc-900 p-6 rounded-[2.5rem] shadow-2xl border border-white/5'
       >
         {/* Square Mobile Image */}
-        <div className='w-full aspect-square bg-gray-200 dark:bg-gray-700 rounded-3xl overflow-hidden mb-6 flex items-center justify-center'>
+        {imageUrl && <div className='w-full aspect-square bg-gray-200 dark:bg-gray-700 rounded-3xl overflow-hidden mb-6 flex items-center justify-center'>
           <Image
             src={imageUrl}
             alt={name}
@@ -121,7 +121,7 @@ export function ProfileCard(props: ProfileCardProps) {
             draggable={false}
             priority
           />
-        </div>
+        </div>}
 
         <div className='px-4'>
           <h2 className='text-2xl font-black text-gray-900 dark:text-white mb-2 tracking-tighter'>

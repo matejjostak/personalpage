@@ -1,11 +1,13 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import React, { ReactNode, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Mail, ArrowUpRight } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 import { portfolioData } from '@/data/portfolio';
-import { InteractiveRobotSpline } from '@/components/ui/interactive-3d-robot';
+// Browser-only (WebGL / pdf.js): loaded on the client so it stays out of the server bundle.
+const InteractiveRobotSpline = dynamic(() => import('@/components/ui/interactive-3d-robot').then((m) => m.InteractiveRobotSpline), { ssr: false });
 import Link from 'next/link';
 
 // --- INLINE 3D FLIP COMPONENT ---

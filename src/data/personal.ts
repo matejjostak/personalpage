@@ -6,9 +6,9 @@ export const personal: PersonalInfo = {
     name: 'Matej Jošťák',
     title: 'Forward Deployed Engineer',
     subtitle: 'Forward Deployed Engineer • AI Agents in Production • Full Stack Development',
-    bio: 'Forward deployed engineer and full stack developer. Deploys AI agents into applications and business workflows and builds the software around them: web and mobile apps, booking systems and custom software. Tech Lead at CZM ČVUT FEL and the builder behind PatchByte and Flow Crew.',
-    // TODO: nahraď vlastnou fotkou (public/about/matej.jpg)
-    avatar: '/about/matej.jpg',
+    bio: 'Forward deployed engineer and full stack developer. Deploys AI agents into applications and business workflows and builds the software around them: web and mobile apps, booking systems and custom software. Tech Lead at CZM ČVUT FEL and the builder behind Flow Crew.',
+    // Fotka je dočasne skrytá (nízka kvalita). Vráť '/about/matej.jpg' alebo novú fotku, keď bude.
+    avatar: '',
     location: 'Praha, Česká republika',
     // Kontaktný e-mail (zobrazuje sa na webe a chodia naň správy z formulára). Telefón: prázdne = nezobrazí sa.
     email: 'info@matejjostak.cz',

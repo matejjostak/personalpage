@@ -18,7 +18,7 @@ import AboutSection from "@/components/sections/AboutSection";
 import ExpertiseSection from "@/components/sections/ExpertiseSection";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import CTASection from "@/components/sections/CTASection";
-import { usePreloadState } from "@/components/ui/arc-preloader-hero";
+import { usePreloadState, SKIP_INTRO_QUERY } from "@/components/ui/arc-preloader-hero";
 
 
 // Only rendered when enabled in siteConfig.sections — code-split so it costs nothing otherwise.
@@ -64,7 +64,7 @@ export default function HomePage() {
 
     useEffect(() => {
         const hasLoaded = sessionStorage.getItem('portfolioLoaded');
-        if (hasLoaded) {
+        if (hasLoaded || window.matchMedia(SKIP_INTRO_QUERY).matches) {
             setSkipAnimation(true);
             setIsLoading(false);
         }
@@ -131,7 +131,9 @@ export default function HomePage() {
                     ease: skipAnimation ? "linear" : [0.16, 1, 0.3, 1], // Expo out for snappy yet smooth feel
                     opacity: { duration: skipAnimation ? 0 : 0.8 }
                 }}
-                className="relative overflow-x-clip"
+                // On phones the intro is skipped, so the server-rendered page must be visible
+                // before hydration instead of waiting at opacity 0.
+                className="relative overflow-x-clip max-md:!opacity-100 max-md:!transform-none motion-reduce:!opacity-100 motion-reduce:!transform-none"
             >
                 <HeroVisual isExiting={isReadyToAnimate} />
 

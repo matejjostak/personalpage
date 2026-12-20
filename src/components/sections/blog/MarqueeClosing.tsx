@@ -1,8 +1,10 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Twitter, ArrowUpRight, Code, Heart, Sparkles, Mail } from 'lucide-react';
-import { LiquidOcean } from '@/components/ui/liquid-ocean';
+// Browser-only (WebGL / pdf.js): loaded on the client so it stays out of the server bundle.
+const LiquidOcean = dynamic(() => import('@/components/ui/liquid-ocean').then((m) => m.LiquidOcean), { ssr: false });
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
